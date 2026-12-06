@@ -49,7 +49,7 @@ The importer is in the Waline admin UI (`/ui/` → Management → Migration → 
 9. **No third-party calls**: open the browser network tab on a post: only `staging.toutantic.net` and `blogcomments-staging.toutantic.net` (plus avatars if you kept the default).
 
 ## Open points / risks
-- **Comments closed in WordPress**: 41 published posts have comments closed (`migration/closed-comment-posts.txt`); 25 *with* existing comments need to keep displaying them. Waline has no per-page switch I could find, so after migration those posts will show the comment form. Options: accept it, or hide the form for those slugs (I can add a `commentsClosed` front-matter flag and a CSS rule). Your decision.
+- **Comments closed in WordPress**: 41 published posts have comments closed (`migration/closed-comment-posts.txt`); 20 *with* existing comments need to keep displaying them. Waline has no per-page switch I could find, so after migration those posts will show the comment form. Options: accept it, or hide the form for those slugs (I can add a `commentsClosed` front-matter flag and a CSS rule). Your decision.
 - **Registration cannot be closed** as far as the docs say. With `COMMENT_AUDIT=true` nothing is published without your approval, which limits the impact.
 - **Email on Workers** (Resend) and **Akismet/Turnstile on Workers** are the likeliest failure points. Per the plan: if they do not work on staging, stop and report; Garrul is the fallback.
 - **Importer details I could not verify**: size limits (none found), the code that rebuilds parent links (`relationships.js`, not read; irrelevant here as no comment is threaded), and a possible crash if a comment has no date at all (all 627 have one).

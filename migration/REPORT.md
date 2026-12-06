@@ -234,3 +234,28 @@ Final numbers: `url-map.csv` 2,534 rows (597×200, 1,933×301, 4×410); `_redire
 - `check-urls.mjs` against local `wrangler dev`: **2,534 of 2,534 URLs OK** (597×200, 1,933×301 one hop, 4×410).
 - Content fixes found while linking (all in `link-rewrites.tsv`): own-host legacy `index.php?tag/X`, `?Dadvsi`, `?q=term` links → category / `/search/`; links to empty categories → `/`; author-made junk link targets (`[…](…)`, text used as a URL, `www.x` without scheme) → text kept, link dropped or fixed; stray spaces in `<url >`.
 - Left as is on purpose: 53 links to `aurel.is.free.fr/blog/index.php?…` (an older external host of this blog, outside the migration) and links to other blogs.
+
+---
+
+# Phase 7: comments / Waline (2026-12-06) — awaiting the human's staging tests
+
+Nothing was deployed or imported. Details and checks: `migration/WALINE_SETUP.md`.
+
+## What the importer stores (read from walinejs/waline PR #3869, `packages/admin/src/utils/transformImport.js`)
+- Page key `url` = `new URL(<item><link>).pathname`: origin stripped, query/hash dropped, **trailing slash kept**, no lowercasing, no decoding. `<guid>` and `<wp:post_name>` are not used. The server does no normalisation (exact match on `path`).
+- Only `wp:comment_type` `comment` (or empty) is kept: pingbacks and trackbacks are both dropped. Status `1` → approved, `spam` → spam, anything else → waiting. `comment_date_gmt` is read as **UTC** (falls back to local `comment_date`). The import is **destructive** (deletes existing comments first) and runs from the admin UI, one request per comment.
+
+## Done
+| Item | Result |
+|---|---|
+| `commentKey(post)` in `src/lib/comment-key.ts` | `legacyUrl` pathname for migrated posts, `/<slug>/` for new ones; test with all **222** real items of `comments-import.xml` (and 10 spelled out): 3/3 pass |
+| `private/comments-import.xml` | **627 comments, all approved, type `comment`, 0 threaded**, on 222 posts. = approved comments attached to published posts (Phase 0 addendum). Only change versus the export: `comment_date_gmt` converted Paris → UTC for all 627 |
+| `Comments.astro` | lazy-loaded below each post, serverURL from `PUBLIC_WALINE_SERVER_URL`, French, no emoji CDN / upload / search / page-view calls; hidden when the variable is empty. Build verified both ways; 0 broken links |
+| Docs | `WALINE_SETUP.md` (deploy, settings table, import, 9 checks) |
+
+## Findings that affect decisions
+1. **Email on Workers is Resend, not SMTP.** The Worker README says "Configure Resend or provide a `services.notification` implementation"; `SMTP_*` is the Node-server path. You need a Resend account and a verified sender domain.
+2. **Not documented for Workers** (to test on staging): `IPQPS`, `GRAVATAR_STR`/`AVATAR_PROXY`, closing registration, a word blocklist.
+3. **Avatars**: the default calls a third party (libravatar) from every reader's browser. Your call (privacy vs. nicer avatars).
+4. **41 posts have comments closed in WordPress, 20 of them with existing comments**: Waline will still show the form there. Options in `WALINE_SETUP.md`.
+5. The import wipes existing comments, so the final delta at cutover is a full re-import.
