@@ -1,0 +1,12 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { extraPages, getPosts, pageCount, slicePage } from '../../lib/posts';
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return extraPages(posts.length).map((page) => ({ params: { page: String(page) }, props: { page, posts: slicePage(posts, page), total: pageCount(posts.length) } }));
+}
+const { page, posts, total } = Astro.props;
+---
+
+<ListPage title={`${SITE_TITLE} – page ${page}`} description={SITE_DESCRIPTION} posts={posts} current={page} total={total} base="" />

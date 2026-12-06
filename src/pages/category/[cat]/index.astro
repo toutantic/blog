@@ -1,0 +1,13 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import { SITE_TITLE } from '../../../consts';
+import { allCategories, inCategory, categoryName, getPosts, pageCount, slicePage } from '../../../lib/posts';
+export async function getStaticPaths() {
+	return allCategories(await getPosts()).map((key) => ({ params: { cat: key }, props: { key } }));
+}
+const { key } = Astro.props;
+const mine = inCategory(await getPosts(), key);
+const heading = `Catégorie : ${categoryName(key)}`;
+---
+
+<ListPage title={`${heading} – ${SITE_TITLE}`} heading={heading} description={heading} posts={slicePage(mine, 1)} current={1} total={pageCount(mine.length)} base={`/category/${key}`} />

@@ -1,0 +1,16 @@
+---
+interface Props { current: number; total: number; base: string; } // base: '' (home), '/category/x', '/author/y'
+const { current, total, base } = Astro.props;
+const href = (n: number) => (n === 1 ? `${base}/` : `${base}/page/${n}/`);
+---
+
+{total > 1 && (
+	<nav class="pager" aria-label="Pagination">
+		{current > 1 && <a href={href(current - 1)} rel="prev">← Plus récents</a>}
+		<span>Page {current} / {total}</span>
+		{current < total && <a href={href(current + 1)} rel="next">Plus anciens →</a>}
+	</nav>
+)}
+<style>
+	.pager { display: flex; justify-content: space-between; gap: 1em; margin: 2em 0; }
+</style>

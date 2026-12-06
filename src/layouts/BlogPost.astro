@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import Base from './Base.astro';
+import { categoryName, authorName } from '../lib/posts';
+
+type Props = CollectionEntry<'blog'>['data'];
+const { title, seoTitle, description, pubDate, updatedDate, heroImage, heroAlt, categories, author } = Astro.props;
+---
+
+<Base title={seoTitle ?? title} description={description} ogType="article">
+	<article>
+		{heroImage && <Image width={1020} src={heroImage} alt={heroAlt ?? ''} />}
+		<div class="prose">
+			<div class="title">
+				<div class="date">
+					<FormattedDate date={pubDate} /> · {authorName(author)}
+					{updatedDate && <div class="last-updated-on">Mis à jour le <FormattedDate date={updatedDate} /></div>}
+				</div>
+				<h1>{title}</h1>
+				{categories.length > 0 && (
+					<p class="cats">{categories.map((c, i) => <>{i > 0 && ', '}<a href={`/category/${c}/`}>{categoryName(c)}</a></>)}</p>
+				)}
+				<hr />
+			</div>
+			<slot />
+		</div>
+	</article>
+</Base>
+<style>
+	.prose { width: 720px; max-width: calc(100% - 2em); margin: auto; padding: 1em; color: rgb(var(--gray-dark)); }
+	.title { margin-bottom: 1em; padding: 1em 0; text-align: center; line-height: 1; }
+	.title h1 { margin: 0 0 0.5em 0; }
+	.date { margin-bottom: 0.5em; color: rgb(var(--gray)); }
+	.last-updated-on { font-style: italic; }
+	.cats { margin: 0; font-size: 0.9em; }
+</style>

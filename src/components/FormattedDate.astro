@@ -1,0 +1,11 @@
+---
+interface Props {
+	date: Date;
+}
+const { date } = Astro.props;
+// Fixed zone: the build host's TZ must never change the displayed day.
+---
+
+<time datetime={date.toISOString()}>
+	{date.toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Europe/Paris' })}
+</time>

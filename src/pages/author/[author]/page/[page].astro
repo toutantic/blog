@@ -1,0 +1,16 @@
+---
+import ListPage from '../../../../components/ListPage.astro';
+import { SITE_TITLE } from '../../../../consts';
+import { allAuthors, byAuthor, authorName, extraPages, getPosts, pageCount, slicePage } from '../../../../lib/posts';
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return allAuthors(posts).flatMap((key) => {
+		const mine = byAuthor(posts, key);
+		return extraPages(mine.length).map((page) => ({ params: { author: key, page: String(page) }, props: { key, page, posts: slicePage(mine, page), total: pageCount(mine.length) } }));
+	});
+}
+const { key, page, posts, total } = Astro.props;
+const heading = `Articles de ${authorName(key)}`;
+---
+
+<ListPage title={`${heading} – page ${page} – ${SITE_TITLE}`} heading={heading} description={heading} posts={posts} current={page} total={total} base={`/author/${key}`} />

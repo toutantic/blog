@@ -1,0 +1,23 @@
+---
+import type { Post } from '../lib/posts';
+import { postUrl } from '../lib/posts';
+import FormattedDate from './FormattedDate.astro';
+interface Props { posts: Post[]; }
+const { posts } = Astro.props;
+---
+
+<ul class="posts">
+	{posts.map((p) => (
+		<li>
+			<a href={postUrl(p)}><h3>{p.data.title}</h3></a>
+			<p class="date"><FormattedDate date={p.data.pubDate} /></p>
+			<p>{p.data.description}</p>
+		</li>
+	))}
+</ul>
+<style>
+	.posts { list-style: none; padding: 0; }
+	.posts li { margin-bottom: 1.5em; }
+	h3 { margin: 0; }
+	.date { margin: 0; color: rgb(var(--gray)); }
+</style>

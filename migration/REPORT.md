@@ -52,8 +52,9 @@ akismet, dotclear2-importer, jetpack, wp-super-cache. None affects URLs or conte
 - Content references 120 local media files and 54 external ones. Local refs use `/images/...` and `/blog/images/...`.
 - **40 local references do not resolve to a file on disk**: 38 `/blog/images/*` plus 2 others. The live site also returns 404 for the `/blog/images/` ones, so they are already broken today. List: `private/inventory/missing-local-media.txt`.
 
-## Public URLs (993 generated from the DB, `private/inventory/urls-from-db.txt`)
-Home 1, posts 454, categories 38, author 1, `/page/2..46/` 45, month archives 59, year archives 7, `/feed/` and `/comments/feed/` 2, per-post feeds for 413 open posts.
+## Public URLs (1,090 generated from the DB, `private/inventory/urls-from-db.txt`)
+Home 1, posts 454, categories 11 (the 27 others are empty; WP would show an empty archive), category pagination and feeds 97 (e.g. `blog` has 35 pages), author 1 + `/author/aurel/page/2..46/` + feed, `/page/2..46/` 45, month archives 59, year archives 7, `/feed/` and `/comments/feed/` 2, per-post feeds for 413 open posts. Total 1,090 in `urls-from-db.txt`. Day archives (`/YYYY/MM/DD/`) and date-archive pagination are not listed: they fall under the redirect-archives decision.
+The permalink column of `permalinks.tsv` was diffed against the 454 sitemap `<loc>`: identical. `legacyUrl` can use it.
 Cross-check with the live `wp-sitemap.xml`: posts 454 = DB 454; categories 11 (non-empty only); users 1; pages 1 (home). The old `/sitemap.xml` returns 301 to `wp-sitemap.xml`.
 Access logs: not readable without root (`/var/log/apache2` denied), so no most-requested or query-string URLs yet.
 
