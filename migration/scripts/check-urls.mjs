@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const base = process.argv[2].replace(/\/$/, ''); const csv = process.argv.find((a, i) => i > 2 && a.endsWith('.csv')) || 'migration/url-map.csv';
 const conc = +((process.argv.find((a) => a.startsWith('--concurrency=')) || '').slice(14) || 8);
 const rows = fs.readFileSync(csv, 'utf8').trim().split('\n').slice(1).map((l) => { const [o, n, s] = l.split(','); return { o, n, s: +s }; });
-const get = (p) => fetch(base + p, { redirect: 'manual' });
+const get = (p) => fetch(base + p, { redirect: 'manual', headers: { 'user-agent': process.env.CHECK_UA || 'Mozilla/5.0 (X11; Linux x86_64) migration-url-check' } }); // workers.dev runs Browser Integrity Check: bare clients can get error 1010
 const fails = []; let i = 0; const targetOk = new Map();
 async function check(r) {
 	const res = await get(r.o); await res.arrayBuffer();

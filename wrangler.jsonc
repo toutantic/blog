@@ -3,6 +3,9 @@
   "name": "blog",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-06",
+  // toutantic.net DNS is at OVH, not Cloudflare: a Worker Custom Domain needs an active Cloudflare zone (see migration/DEPLOY.md).
+  // Production has no public URL until the domain is attached; staging is served on workers.dev.
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -23,7 +26,9 @@
         "run_worker_first": ["/", "/index.php", "/wp-login.php", "/xmlrpc.php", "/wp-admin/*"]
       },
       "vars": { "NOINDEX": "1" },
-      "routes": [{ "pattern": "staging.toutantic.net", "custom_domain": true }]
+      "workers_dev": true
+      // Only if the toutantic.net zone is (or becomes) active on Cloudflare, add instead:
+      // "routes": [{ "pattern": "staging.toutantic.net", "custom_domain": true }]
     }
   }
 }

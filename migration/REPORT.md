@@ -316,3 +316,9 @@ Compare with the live site through the tunnel: `ssh -p 421 -L 4321:127.0.0.1:432
 ## Human decisions after Phase 9 (2026-12-06)
 - Visual check of the 20 posts: all good. Lighthouse: the human runs it (staging). Push: approved.
 - Comments: **no email notifications, no avatar service, comment form stays on posts closed in WordPress**. Applied: client `login: 'disable'`, optional email, avatars hidden and removed client-side; `WALINE_SETUP.md` and `CUTOVER.md` updated (Resend no longer needed; `DISABLE_AUTHOR_NOTIFY=true`).
+
+## Hosting constraint found after Phase 9: DNS is at OVH (2026-12-06)
+`toutantic.net` is managed at OVH. Cloudflare docs (read the same day): a Worker Custom Domain needs an active Cloudflare zone; CNAME-only setups are Business/Enterprise; subdomain delegation is Enterprise. Consequences, all applied in `DEPLOY.md`, `CUTOVER.md`, `WALINE_SETUP.md`, `wrangler.jsonc`:
+- **Staging moves to `workers.dev`** (`blog-staging.<account>.workers.dev`, and a Waline staging Worker on `workers.dev`). Works now, no DNS change. `check-urls` sends a browser-like User-Agent because of Cloudflare's Browser Integrity Check.
+- **Production needs a decision** (recommended: move the whole zone to Cloudflare, several days before the cutover; other options and risks in `DEPLOY.md`). Not decided yet.
+- Production Worker has `workers_dev: false` so it is not reachable and indexable before the switch.
