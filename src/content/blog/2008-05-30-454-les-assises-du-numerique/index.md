@@ -24,7 +24,7 @@ Sur [le wiki des assises du numériques](http://wiki.assisesdunumerique.fr/xwiki
 
 Quelques citations marquantes:
 
-> "Les fréquences hertziennes sont un bien publique" [...](...) "intérêt général" Eric Besson
+> "Les fréquences hertziennes sont un bien publique" ... "intérêt général" Eric Besson
 
 Chiche? On profite du [dividente numérique](http://www.dividendenumerique.fr/) pour faire un super wifi libre d'accès non contrôlé de manière centralisée?
 

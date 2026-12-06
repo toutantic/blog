@@ -5,3 +5,4 @@ dist
 ../private
 private
 .astro
+!.env.example

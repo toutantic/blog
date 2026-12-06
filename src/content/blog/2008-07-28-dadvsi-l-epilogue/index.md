@@ -26,9 +26,9 @@ En attendant voici la mienne. Dommage que la décision ne précise pas lequel de
 
 **Force majeure**: c'est sans doute ce cas là, En même temps je ne sais pas ce que le législateur entend exactement par "force majeure"
 
-**Légitime défense**: C'est vrai que l'usage des [DRM](/index.php?tag/DRM) est une véritable agression pour les clients.
+**Légitime défense**: C'est vrai que l'usage des [DRM](/category/drm/) est une véritable agression pour les clients.
 
-En tout cas bravo à [Stop DRM](/index.php?tag/Stop%20DRM), l'ineptie de la loi [DADVSI](/index.php?tag/DADVSI) est démontrée.
+En tout cas bravo à [Stop DRM](/), l'ineptie de la loi [DADVSI](/category/dadvsi/) est démontrée.
 
 Et dire qu'on remet le couvert et qu'on reprend les même avec la loi [HADOPI](/2008-03-29-449-hadopi-le-retour-de-la-vengeance-de-dadvsi-ii/), en plus grand, plus inepte, plus \*\*\*
 

@@ -10,7 +10,7 @@ wpId: 1234
 legacyUrl: "https://blog.toutantic.net/2007-06-29-419-la-tele-est-morte-vive-la-tele-20/"
 ---
 
-L'Armaggedon de free, [on en parle depuis 2005](http://blog.toutantic.net/index.php?q=armageddon), il est là c'est la [TV perso](http://adsl.free.fr/tv/tvperso/).
+L'Armaggedon de free, [on en parle depuis 2005](/search/?q=armageddon), il est là c'est la [TV perso](http://adsl.free.fr/tv/tvperso/).
 
 Une freebox HD + un camécospe => vous pouvez diffusez du contenu en direct ou en différé à toutes les personnes recevant la télé par free.
 

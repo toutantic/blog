@@ -1,0 +1,16 @@
+---
+import type { Post } from '../lib/posts';
+import { postUrl } from '../lib/posts';
+interface Props { posts: Post[]; }
+const { posts } = Astro.props;
+---
+
+{posts.length > 0 && (
+	<aside class="related">
+		<h2>À lire aussi</h2>
+		<ul>{posts.map((p) => <li><a href={postUrl(p)}>{p.data.title}</a></li>)}</ul>
+	</aside>
+)}
+<style>
+	.related { margin-top: 3em; border-top: 1px solid rgb(var(--gray-light)); }
+</style>

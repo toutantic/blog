@@ -7,11 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview --host 127.0.0.1",
     "astro": "astro",
     "build:fixtures": "CONTENT_DIR=./migration/fixtures/blog astro build",
-    "build:staging": "STAGING=1 astro build && STAGING=1 node migration/scripts/write-headers.mjs dist",
+    "build:staging": "STAGING=1 astro build && pagefind --site dist && STAGING=1 node migration/scripts/write-headers.mjs dist",
     "redirects": "node migration/scripts/build-redirects.mjs ../private/inventory .",
     "check:links": "node migration/scripts/check-links.mjs dist",
     "check:urls": "node migration/scripts/check-urls.mjs"
@@ -21,9 +21,14 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14",
+    "markdown-it": "^15.0.3",
+    "sanitize-html": "^2.18.2",
     "sharp": "^0.35.0"
   },
   "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/sanitize-html": "^2.16.2",
+    "pagefind": "^1.6.0",
     "wrangler": "^4.171.0"
   }
 }

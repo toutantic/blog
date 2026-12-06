@@ -11,7 +11,7 @@ legacyUrl: "https://blog.toutantic.net/2007-05-03-412-ensemble-ou-presque-tout-d
 ---
 
 \- Nicolas Sarkozy: Mais non, **ce n'est pas possible**, Madame. La fonction publique hospitalière est payée par un autre budget que le budget de l'Etat.  
-[...](...)  
+...  
 \- Ségolène Royal: **Si vous ne pouvez pas faire, pourquoi voulez-vous accéder aux responsabilités**? Et bien moi, je le pourrai.
 
 C'est quoi déjà le slogan de campagne de Nicolas Sarkozy? Faudrait savoir, ce n'est pas possible, ou "ensemble tout devient possible" ??

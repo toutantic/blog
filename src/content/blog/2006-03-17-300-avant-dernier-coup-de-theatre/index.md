@@ -24,9 +24,9 @@ M. Bernard Carayon - Cet amendement n'apporte rien de substantiel à l'excellent
 
 M. Patrick Bloche - Dans l'esprit qui a été celui de M. Cazenave pour réécrire l'article 7 de façon aussi parfaite, puisqu'il a été **adopté à l'unanimité**, et pour préserver le logiciel libre, nous demandons, en application de l'article 101, une seconde délibération sur l'amendement 150 rectifié.
 
-[\[...]([...)\]
+[\...\]
 
-**M. le Ministre (R2DV UMP)** Merci de ce travail et, même si le terme peut paraître inapproprié, **je suis fier** [\[...]([...)\]
+**M. le Ministre (R2DV UMP)** Merci de ce travail et, même si le terme peut paraître inapproprié, **je suis fier** [\...\]
 
 Cette loi va protéger juridiquement les mesures technique de protection comme le demande la directive européenne eucd. Avec ce dernier coup théâtre, elle va aussi autoriser la publication du code source des MTP/DRM d'un logiciel indépendant interopérant avec des MTP/DRM pour des usages licites, ce qui réduit à néant le but caché des DRMs: la non interopérabilité. C'est ce que je souhaite depuis le début des débats. BRAVO
 

@@ -47,7 +47,7 @@ Ne me faites pas croire qu'il n'est pas possible de proposer **une plateforme P2
 - \- Les temps de téléchargement sont aléatoires et souvent trop longs.
 - \- En dehors de la gratuité, ils n'apportent aucune valeur ajoutée au public. Seul audiogalaxy à son époque avait compris où résidait la valeur de ces nouveaux modes de diffusion de la culture : l'aspect social, l'échange, le partage.
 
-Intéressez-vous à la question **des logiciels sociaux**, étudiez le système de notation du forum [slashdot](http://slashdot.org/), regardez ce que propose [Flickr](www.flickr.com) et [del.icio.us](http://del.icio.us/), demandez aux personnes qui connaissent le web et on grandi avec et créé une plateforme de diffusion légale de la culture par Internet qui déchire tout! **C'est la seule et l'unique réponse possible aux défis auxquels l'industrie culturelle doit faire face aujourd'hui**.
+Intéressez-vous à la question **des logiciels sociaux**, étudiez le système de notation du forum [slashdot](http://slashdot.org/), regardez ce que propose [Flickr](http://www.flickr.com) et [del.icio.us](http://del.icio.us/), demandez aux personnes qui connaissent le web et on grandi avec et créé une plateforme de diffusion légale de la culture par Internet qui déchire tout! **C'est la seule et l'unique réponse possible aux défis auxquels l'industrie culturelle doit faire face aujourd'hui**.
 
 #### Notes
 

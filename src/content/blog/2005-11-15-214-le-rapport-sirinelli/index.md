@@ -38,7 +38,7 @@ Bref, ils cherchent par tous les moyens à maintenir en vie par de la respiratio
 
 Voici les morceaux que je trouve les plus affligeants, atterrants, désolants, honteux, utopique...
 
-> "Ces phénomènes [podcasting, audioblogs et radioblogs](<podcasting, audioblogs et radioblogs>) occasionnent pour les ayant droits des phonogrammes une perte de revenu comparable à celle provoquée par l'échange de fichiers musicaux sur les réseaux P2P. Pour les diffuseurs, ils engendrent une perte d'audience importante, provoquant à son tour une perte de revenu très importante pour ceux-ci."
+> "Ces phénomènes podcasting, audioblogs et radioblogs occasionnent pour les ayant droits des phonogrammes une perte de revenu comparable à celle provoquée par l'échange de fichiers musicaux sur les réseaux P2P. Pour les diffuseurs, ils engendrent une perte d'audience importante, provoquant à son tour une perte de revenu très importante pour ceux-ci."
 
 **Et si s'était le contraire, et si en réalité ces phénomènes augmentaient l'audience?**
 

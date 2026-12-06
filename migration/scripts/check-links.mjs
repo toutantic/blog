@@ -6,7 +6,7 @@ const exists = (u) => { const p = path.join(dist, decodeURIComponent(u)); if (fs
 for (const f of walk(dist).filter((x) => x.endsWith('.html'))) {
 	pages++; const html = fs.readFileSync(f, 'utf8'); const rel = '/' + path.relative(dist, f).replace(/index\.html$/, '');
 	for (const m of html.matchAll(/\s(?:href|src)=["']([^"']+)["']/g)) {
-		let u = m[1]; if (/^(mailto:|tel:|data:|javascript:|#)/.test(u)) continue;
+		let u = m[1]; if (/^(#|[a-z][a-z0-9+.-]*:(?!\/\/(www\.)?blog\.toutantic\.net))/i.test(u) && !/^https?:\/\/(www\.)?blog\.toutantic\.net/i.test(u)) continue;
 		if (/^https?:\/\/(www\.)?blog\.toutantic\.net/i.test(u)) u = u.replace(/^https?:\/\/(www\.)?blog\.toutantic\.net/i, '') || '/';
 		else if (/^(https?:)?\/\//.test(u)) continue;
 		u = u.split('#')[0].split('?')[0]; if (!u) continue; if (!u.startsWith('/')) u = new URL(u, 'http://x' + rel).pathname;

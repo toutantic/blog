@@ -10,7 +10,7 @@ wpId: 1260
 legacyUrl: "https://blog.toutantic.net/2008-03-29-449-hadopi-le-retour-de-la-vengeance-de-dadvsi-ii/"
 ---
 
-Il est plus méchant, il est plus bête, il est plus débile, il est de retour: HADOPI le petit frère du projet de loi [DADVSI](http://blog.toutantic.net/index.php?Dadvsi) arrive en urgence dans votre assemblée nationale le mois prochain.
+Il est plus méchant, il est plus bête, il est plus débile, il est de retour: HADOPI le petit frère du projet de loi [DADVSI](/category/dadvsi/) arrive en urgence dans votre assemblée nationale le mois prochain.
 
 HADOPI pour Haute Autorité pour la Diffusion des œuvres et la Protection des Droits sur Internet.
 

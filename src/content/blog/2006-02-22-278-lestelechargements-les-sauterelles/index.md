@@ -12,6 +12,6 @@ legacyUrl: "https://blog.toutantic.net/2006-02-22-278-lestelechargements-les-sau
 
 On droit a un petit film très sympa. Une sauterelle grignote une tige en musique, changement de musique changement de sauterelle une dizaine de fois. Les sauterelles deviennent des centaines, des milliers puis des millions... La nature et totalement ravagée! Et paf on nous fait le parallèle avec le téléchargement de musique.
 
-Faire un tel rapprochement démontre au mieux de l'ignorance au pire de la malhonnêteté intellectuelle. J'en ai déjà parler avec [l'exemple du boulanger](http://blog.toutantic.net/index.php?q=boulanger).
+Faire un tel rapprochement démontre au mieux de l'ignorance au pire de la malhonnêteté intellectuelle. J'en ai déjà parler avec [l'exemple du boulanger](/search/?q=boulanger).
 
 [Déinsformation](http://lestelechargements.com/index.php?lnk=gad)

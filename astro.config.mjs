@@ -10,7 +10,7 @@ export default defineConfig({
 	trailingSlash: 'always',
 	build: { format: 'directory' },
 	server: { host: '127.0.0.1' },
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/search/') })],
 	fonts: [
 		{
 			provider: fontProviders.local(),

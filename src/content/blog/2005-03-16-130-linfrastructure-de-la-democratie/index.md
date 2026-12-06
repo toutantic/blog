@@ -14,7 +14,7 @@ Voici un texte qui fera sans doute référence: [L'infrastructure de la Démocra
 
 Je reprend ci-dessous le [bout de traduction trouvé sur Internet Actu](http://www.internetactu.net/index.php?p=5868). Si j'ai le temps je finirais la traduction. Pour en savoir plus, suivez le lien Internet Actu où allez sur [le blog de Dan Gillmor](http://dangillmor.typepad.com/dan_gillmor_on_grassroots/2005/03/madrid_terroris.html).
 
-[…](…)  
+…  
 **II. Les systèmes décentralisés peuvent combattre les ennemis décentralisés**  
 1\. Les réseaux terroristes sont hautement décentralisés et distribués. Un réseau centralisé ne peut combattre efficacement le terrorisme.  
 2\. Le terrorisme est l’affaire de chacun. L’internet relie chacun. Un réseau de citoyen est la meilleure défense contre la propagande de terroriste.  
@@ -28,7 +28,7 @@ l’internet pour s’organiser eux-mêmes.
 3\. La connectivité de l’internet - le fait que les gens puissent parler à d’autres - compte pour combattre la division que les terroristes essayent de créer.  
 4\. L’ouverture de l’internet peut être exploitée par les terroristes, mais, comme dans les régimes démocratiques, l’ouverture réduit la probabilité des actes terroristes et permet des réponses efficaces à son encontre.
 
-[…](…)
+…
 
 **V. En conclusion**  
 1\. Reconnaissons l’internet ouvert comme un élément fondateur de la démocratie du 21e siècle et comme un outil majeur pour combattre le terrorisme.  

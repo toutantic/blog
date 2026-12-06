@@ -28,7 +28,7 @@ En référence au débat américain sur la neutralité du net.
 
 On parle bien sûr de la DADVSI.
 
-> Admettre que « les citoyens ne sont pas des consommateurs ni des utilisateurs [des services publics](<des services publics>) mais des participants. »17 Considérer les citoyens et les entreprises comme des partenaires du service public, les placer à égalité avec l’administration ; favoriser leur autonomie en les associant à la conception et à la réalisation des services publics ; faire que l’expérience de chacun soit mise au service de tous et faire ainsi évoluer l’administration au rythme de l’intelligence collective de la Nation.
+> Admettre que « les citoyens ne sont pas des consommateurs ni des utilisateurs des services publics mais des participants. »17 Considérer les citoyens et les entreprises comme des partenaires du service public, les placer à égalité avec l’administration ; favoriser leur autonomie en les associant à la conception et à la réalisation des services publics ; faire que l’expérience de chacun soit mise au service de tous et faire ainsi évoluer l’administration au rythme de l’intelligence collective de la Nation.
 
 Services publics le 2.0 ;)
 

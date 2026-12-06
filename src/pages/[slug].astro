@@ -1,15 +1,16 @@
 ---
 import { render } from 'astro:content';
 import BlogPost from '../layouts/BlogPost.astro';
-import { getPosts, type Post } from '../lib/posts';
+import { getPosts, relatedPosts, type Post } from '../lib/posts';
 export async function getStaticPaths() {
 	// URL comes from front-matter `slug`, never from the file name or entry id.
-	return (await getPosts()).map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
+	const all = await getPosts();
+	return all.map((post) => ({ params: { slug: post.data.slug }, props: { post, related: relatedPosts(all, post) } }));
 }
-const { post } = Astro.props as { post: Post };
+const { post, related } = Astro.props as { post: Post; related: Post[] };
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} related={related}>
 	<Content />
 </BlogPost>

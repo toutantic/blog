@@ -42,11 +42,11 @@ Extraits:
 
 > Cette reconnaissance, caractéristique de la civilisation cognitive, souffre d'ailleurs d'un fonctionnement mal maîtrisé et souvent déréglé. Un grand artiste tel Van Gogh, meurt dans la pauvreté et, cinquante ans après, la valeur d'une seule de ses toiles permettrait à plusieurs personnes de vivre dans l'abondance pendant plusieurs décennies. Par ailleurs, au vu du montant fabuleux des droits engendrés par les logiciels à succès, on peut s'interroger sur la légitimité de l'appropriation trop durable par des entreprises de biens culturels qui sont par nature des "communs".
 
-[...](...)
+...
 
 > La troisième recommandation est, en particulier dans les pays dits développés, de cesser de donner de l'argent pour ne rien faire, non pas pour les raisons morales invoquées par l'idéologie conservatrice (on encourage la paresse , l'oisiveté est mère de tous les vices...), mais parce que c'est destructeur de savoir faire. L'homme est un animal social . Il a besoin d'être socialisé, sinon il est conduit à retourner vers lui-même la négation qu'il subit, et manifeste des comportements autodestructeurs.
 
-[...](...)
+...
 
 > En cette année 1996, les premiers logiciels de visioconférence internet pour le grand public arrivent sur le marché . La dernière étape du nouveau système de communication commence : procurer à chacun, où qu'il se trouve, une capacité d'émission semblable à celle des professionnels de la télévision.
 

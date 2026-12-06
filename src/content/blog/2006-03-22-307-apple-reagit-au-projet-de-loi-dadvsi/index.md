@@ -16,7 +16,7 @@ Alors que [R2DV déclarait](http://www.liberation.fr/page.php?Article=368827):
 
 [Apple pense](http://www.lavienumerique.com/ELECTRON-LIBRE,Apple-furieux-contre-la-loi-DADVSI_a2133.html?id_rubrique=19278) que
 
-> "L'application par la France de la directive européenne sur le droit d'auteur aboutira à du piratage parrainé par l'Etat" [\[...]([...)\] "**les ventes légales de musique vont s'effondrer**"
+> "L'application par la France de la directive européenne sur le droit d'auteur aboutira à du piratage parrainé par l'Etat" [\...\] "**les ventes légales de musique vont s'effondrer**"
 
 Ah ah, ce texte est un tel bordel qu'on peut y trouver tout et son contraire.
 

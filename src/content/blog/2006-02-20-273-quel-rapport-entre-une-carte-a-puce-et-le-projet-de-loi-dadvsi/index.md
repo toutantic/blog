@@ -35,7 +35,7 @@ Le projet de loi DADVSI est une protection juridique d’une protection techniqu
 
 Posez vous la question: **que vous apporte cette carte à puce ?** (je n'en ai pas, j'ai les mêmes services que vous) Si elle ne vous apporte rien à vous le consommateur, le public. A qui peut-elle bien profiter? Les artistes? Ce qui peut arriver de pire à un artiste ce n'est pas de ne pas être acheté, c'est de ne pas être lu, vu ou entendu. Un verrou est fait pour empêcher de voir, lire et entendre. Je ne vois donc pas comment un verrou pourrait être bénéfique aux artistes. Mais a qui profite donc le crime? Je vous laisse regarder quels lobbies poussent ce projet auprès du ministre de la culture et à l'assemblée nationale...
 
-Si j'ai su retenir votre attention vous pourrez en savoir plus en consultant [la rubrique DADVSI de ce blog](http://blog.toutantic.net/index.php?Dadvsi) ou en vous rendant sur [eucd.info](http://eucd.info) site qui alerte depuis 2001 des dangers de la directive européenne eucd dont découle le projet de loi DADVSI.
+Si j'ai su retenir votre attention vous pourrez en savoir plus en consultant [la rubrique DADVSI de ce blog](/category/dadvsi/) ou en vous rendant sur [eucd.info](http://eucd.info) site qui alerte depuis 2001 des dangers de la directive européenne eucd dont découle le projet de loi DADVSI.
 
 Merci de votre attention
 

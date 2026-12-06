@@ -18,7 +18,7 @@ Ca commence bien cette lettre:
 
 raté, moi c'est papa, pourtant j'avais bien coché Mr à l'inscription. Mais le meilleur est ensuite:
 
-> LA BONNE QUANTITE DE LAIT [\- - -](<- - ->) A deux mois, un bébé moyen prend six ou sept biberons de 70 cl environ par 24 heures. Toutefois, adaptez le nombre et la taille des biberons aux besoins personnels de votre bébé plutôt que de suivre aveuglément les indications qui figurent sur la boîte.
+> LA BONNE QUANTITE DE LAIT - - - A deux mois, un bébé moyen prend six ou sept biberons de 70 cl environ par 24 heures. Toutefois, adaptez le nombre et la taille des biberons aux besoins personnels de votre bébé plutôt que de suivre aveuglément les indications qui figurent sur la boîte.
 
 Ces salauds de marchands de lait en poudre, prêt à tout pour vendre plus de lait. Heureusement Pampers est là pour dénoncer cette infamie. Enfin en pratique notre bou tchou boit beaucoup plus que ce qu'indique Pampers et quasiment ce que recommande la boite de lait. Mais ce n'est pas ça l'important:
 

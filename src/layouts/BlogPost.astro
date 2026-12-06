@@ -4,13 +4,15 @@ import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import Base from './Base.astro';
 import { categoryName, authorName } from '../lib/posts';
+import RelatedPosts from '../components/RelatedPosts.astro';
+import type { Post } from '../lib/posts';
 
-type Props = CollectionEntry<'blog'>['data'];
-const { title, seoTitle, description, pubDate, updatedDate, heroImage, heroAlt, categories, author } = Astro.props;
+type Props = CollectionEntry<'blog'>['data'] & { related?: Post[] };
+const { related = [], title, seoTitle, description, pubDate, updatedDate, heroImage, heroAlt, categories, author } = Astro.props;
 ---
 
 <Base title={seoTitle ?? title} description={description} ogType="article">
-	<article>
+	<article data-pagefind-body>
 		{heroImage && <Image width={1020} src={heroImage} alt={heroAlt ?? ''} />}
 		<div class="prose">
 			<div class="title">
@@ -25,6 +27,7 @@ const { title, seoTitle, description, pubDate, updatedDate, heroImage, heroAlt, 
 				<hr />
 			</div>
 			<slot />
+			<RelatedPosts posts={related} />
 		</div>
 	</article>
 </Base>

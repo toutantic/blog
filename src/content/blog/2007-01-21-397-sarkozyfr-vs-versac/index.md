@@ -19,7 +19,7 @@ Ne manquez pas la 13eme minute de la vidéo:
 
 **Versac**: Sarkozy il fait de la communication les autres candidats font de l'information. C'est pas la même chose la communication, l'information
 
-[...](...)
+...
 
 **Versac**: Information et pas que communication
 

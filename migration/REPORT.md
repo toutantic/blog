@@ -213,3 +213,24 @@ Run: `migration/scripts/convert.sh` (all 454 posts) then `migration/scripts/clea
 4. `/wp-login.php` and `/xmlrpc.php` → 410 from the Worker: accepted.
 5. Staging noindex: `npm run build:staging` writes `dist/_headers` and a Disallow-all `robots.txt` (not `public/`); production builds write nothing.
 Final numbers: `url-map.csv` 2,534 rows (597×200, 1,933×301, 4×410); `_redirects` 45 static + 11 dynamic rules; `check-urls` local: 2,533 pass, 1 expected failure (`/?s=drm`, needs `/search/` from Phase 6).
+
+---
+
+# Phase 6: feature parity (2026-12-06)
+
+| Feature | Result |
+|---|---|
+| Categories, author, pagination | at the WordPress URLs, no `/page/1/` (Phase 2). No tags exist on this blog, so no tag pages. Date archives are redirected (Phase 5) |
+| RSS `/rss.xml` | 10 latest posts, **full content** (like WP `rss_use_excerpt=0`), sanitised, absolute image/link URLs, `<link rel=alternate>` in `<head>`. **Original GUIDs kept** (`http://blog.toutantic.net/?p=ID`, `isPermaLink=false`), so feed readers will not re-list items. `/feed/` and legacy `rss.php`, `?feed=…` redirect to it |
+| Sitemap | `sitemap-index.xml`, 597 canonical URLs, `/search/` and the 404 page excluded |
+| Search | Pagefind: `npm run build` = `astro build && pagefind --site dist`; 454 posts indexed (`data-pagefind-body` on posts only); `/search/` page prefilled from `?q=` (`/?s=` redirects there) |
+| Related posts | 3 per post at build time. **No tags exist**, so categories are used, ignoring the catch-alls `blog` and `uncategorized`, rare categories weighted higher, ties and posts without a specific category fall back to the nearest posts in time |
+| Analytics | Cloudflare Web Analytics snippet, rendered only if `PUBLIC_CF_BEACON_TOKEN` is set (`.env.example`; no token committed) |
+| Contact form | none in WP (no form plugin): nothing to build |
+| 404 | `dist/404.html`, `noindex`, no canonical |
+
+## Checks
+- `check-links.mjs dist`: **599 pages, 10,176 internal links, 0 broken**.
+- `check-urls.mjs` against local `wrangler dev`: **2,534 of 2,534 URLs OK** (597×200, 1,933×301 one hop, 4×410).
+- Content fixes found while linking (all in `link-rewrites.tsv`): own-host legacy `index.php?tag/X`, `?Dadvsi`, `?q=term` links → category / `/search/`; links to empty categories → `/`; author-made junk link targets (`[…](…)`, text used as a URL, `www.x` without scheme) → text kept, link dropped or fixed; stray spaces in `<url >`.
+- Left as is on purpose: 53 links to `aurel.is.free.fr/blog/index.php?…` (an older external host of this blog, outside the migration) and links to other blogs.

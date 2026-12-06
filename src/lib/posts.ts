@@ -27,3 +27,15 @@ export const inCategory = (posts: Post[], c: string) => posts.filter((p) => p.da
 export const allCategories = (posts: Post[]) => [...new Set(posts.flatMap((p) => p.data.categories))].sort();
 export const allAuthors = (posts: Post[]) => [...new Set(posts.map((p) => p.data.author))].sort();
 export const byAuthor = (posts: Post[], a: string) => posts.filter((p) => p.data.author === a);
+
+// Related posts, computed at build time. The blog has no tags, so we use categories, ignoring the two catch-alls
+// (`blog`, `uncategorized`) and weighting rare categories higher; ties and posts with no specific category fall back to nearest in time.
+const GENERIC = new Set(['blog', 'uncategorized']);
+export function relatedPosts(all: Post[], post: Post, n = 3): Post[] {
+	const freq = new Map<string, number>(); for (const p of all) for (const c of p.data.categories) freq.set(c, (freq.get(c) ?? 0) + 1);
+	const mine = post.data.categories.filter((c) => !GENERIC.has(c));
+	const t = post.data.pubDate.valueOf();
+	return all.filter((p) => p.data.slug !== post.data.slug)
+		.map((p) => ({ p, score: mine.reduce((s, c) => s + (p.data.categories.includes(c) ? 1 / Math.log(2 + (freq.get(c) ?? 1)) : 0), 0), dt: Math.abs(p.data.pubDate.valueOf() - t) }))
+		.sort((a, b) => b.score - a.score || a.dt - b.dt).slice(0, n).map((x) => x.p);
+}

@@ -20,6 +20,12 @@ const HOST = String.raw`(?:https?:\/\/(?:www\.)?blog\.toutantic\.net)?`;
 const reDot = new RegExp(`(?<![\\w.:/@%-])${HOST}\\/(?:index\\.php)?\\?\\/?(?:post\\/)?(\\d{4})[\\/%2F]+(\\d\\d)[\\/%2F]+(\\d\\d)[\\/%2F]+([^)\\s"'<>#]+)(#[^)\\s"'<>]*)?`, 'gi');
 const reP = new RegExp(`(?<![\\w.:/@%-])${HOST}\\/(?:index\\.php)?\\?(p|page_id|attachment_id)=(\\d+)`, 'gi');
 const reAbs = /(?<![\w.:/@%-])https?:\/\/(?:www\.)?blog\.toutantic\.net\/([a-z0-9][a-z0-9._%-]*)\/?(?=[)\s"'<>#]|$)/gi;
+const names = JSON.parse(fs.readFileSync(path.join(dir, '../../data/categories.json'), 'utf8')); // slug -> display name
+const catBy = {}; for (const [slug, name] of Object.entries(names)) { catBy[norm(slug)] = slug; catBy[norm(name)] = slug; }
+const reTag = new RegExp(`(?<![\\w.:/@%-])${HOST}\\/index\\.php\\?(?:(?:tag|category)\\/)?([^)\\s"'<>=#&]+)(?=[)\\s"'<>#]|$)`, 'gi');
+const reQ = new RegExp(`(?<![\\w.:/@%-])${HOST}\\/index\\.php\\?q=([^)\\s"'<>#&]+)`, 'gi');
+const used = new Set(); // categories that actually have a page
+for (const d of fs.readdirSync(dir)) { const f = path.join(dir, d, 'index.md'); if (!fs.existsSync(f)) continue; const m = fs.readFileSync(f, 'utf8').match(/^categories: \[(.*)\]$/m); if (m) for (const c of JSON.parse(`[${m[1]}]`)) used.add(c); }
 const log = [], bad = [];
 for (const slug of fs.readdirSync(dir)) {
 	const f = path.join(dir, slug, 'index.md'); if (!fs.existsSync(f)) continue;
@@ -28,8 +34,21 @@ for (const slug of fs.readdirSync(dir)) {
 	for (let k = 0; k < parts.length; k += 2) {
 		let t = parts[k];
 		t = t.replace(reDot, (m, y, mo, d, rest, anchor = '') => { const s = dotclear(y, mo, d, rest); if (!s) { bad.push(`${slug}\tdotclear\t${m}`); return m; } log.push(`${slug}\t${m}\t/${s}/`); return `/${s}/${anchor}`; });
+		t = t.replace(reQ, (m, q) => { log.push(`${slug}\t${m}\t/search/?q=${q}`); return `/search/?q=${q}`; });
+		t = t.replace(reTag, (m, x) => { let d = x; try { d = decodeURIComponent(x); } catch {} const c = catBy[norm(d)]; if (!c) { log.push(`${slug}\t${m}\t/ (no category named "${d}": home page, like the old site)`); return '/'; } log.push(`${slug}\t${m}\t/category/${c}/`); return `/category/${c}/`; });
 		t = t.replace(reP, (m, kind, id) => { const s = kind === 'p' ? byId.get(id) : null; if (!s) { bad.push(`${slug}\t${kind}\t${m}`); return m; } log.push(`${slug}\t${m}\t/${s}/`); return `/${s}/`; });
 		t = t.replace(reAbs, (m, s) => { if (!slugs.has(s)) { if (!['category', 'page', 'author', 'images', 'public', 'wp-content', 'feed', 'rss.xml'].includes(s)) bad.push(`${slug}\tabs-unknown\t${m}`); return m; } log.push(`${slug}\t${m}\t/${s}/`); return `/${s}/`; });
+		// links to an empty category (no page) -> home page; junk link targets written by the author -> keep the text, drop the link
+		t = t.replace(/(?<=\]\()\/category\/([a-z0-9-]+)\/(?=\))/g, (m, c) => used.has(c) ? m : (log.push(`${slug}\t${m}\t/ (empty category)`), '/'));
+		t = t.replace(/(?<!!)\[([^\[\]]*)\]\(\s*<?([^()<>]*?)>?\s*\)/g, (m, text, dest) => {
+			const d = dest.trim();
+			if (/^www\./i.test(d)) { log.push(`${slug}\t${m}\t${d} -> http://${d}`); return `[${text}](http://${d})`; }
+			const hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(d);
+			const junk = !hasScheme && !/^(\/|#|\.\/)/.test(d) && (/^[.\u2026\-\s\[]*$/.test(d) || /\s/.test(d));
+			if (!junk) return m;
+			log.push(`${slug}\t${m.slice(0, 80)}\t(link dropped, text kept)`); return `${text.replace(/^\\?-\s/, '- ') || d}`;
+		});
+		t = t.replace(/\]\(<\s+([^\s<>]+)\s+>\)/g, (m, u) => (log.push(`${slug}\t${m}\t](${u})`), `](${u})`)); // stray spaces inside <url >
 		// pseudo-tags in prose (e.g. <login>) would be swallowed as HTML: escape anything that is not a known tag
 		t = t.replace(/(?<!\]\()<(\/?)([a-zA-Z][\w-]*)([^<>]*)>/g, (m, sl, name, rest) => rest.startsWith('://') || (!rest.startsWith(':') && /^(iframe|em|strong|br|b|i|a|img|p|div|span|sup|sub|u|ul|ol|li|blockquote|table|tr|td|th|h[1-6]|hr|center|font|code|pre)$/i.test(name)) ? m : `&lt;${sl}${name}${rest}&gt;`);
 		parts[k] = t;

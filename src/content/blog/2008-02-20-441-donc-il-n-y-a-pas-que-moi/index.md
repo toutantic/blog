@@ -10,6 +10,6 @@ wpId: 1254
 legacyUrl: "https://blog.toutantic.net/2008-02-20-441-donc-il-n-y-a-pas-que-moi/"
 ---
 
-[![](< http://imgs.xkcd.com/comics/duty_calls.png >)](http://imgs.xkcd.com/comics/duty_calls.png)
+[![](http://imgs.xkcd.com/comics/duty_calls.png)](http://imgs.xkcd.com/comics/duty_calls.png)
 
 Décidement il est fort ce [xkcd](http://xkcd.com/386/) !
