@@ -17,6 +17,21 @@ export function fixEmbeds(c, slug = '') {
 		return `<p><a href="${u.replace(/"/g, '&quot;')}">[Contenu Flash externe, plus disponible]</a></p>`;
 	});
 }
+// Dotclear wiki links [label|url(|lang|title)] -> <a>. Also fixes the obvious "ttp://" typo. Wording is untouched.
+export const wikiLog = [];
+export function fixWiki(c, slug = '') {
+	if (c.includes('%%%')) { wikiLog.push(`${slug}\tline-break\t%%%`); c = c.replace(/[ \t]*%%%[ \t]*/g, '<br />\n'); }
+	return c.replace(/\[([^\[\]|\n<>]+)\|((?:https?|ttp):\/\/[^\]|\s]+|\/[^\]|\s]*)(?:\|[^\]]*)?\]/g, (m, label, url) => {
+		if (url.startsWith('ttp://')) { url = 'h' + url; wikiLog.push(`${slug}\tttp-fixed\t${url}`); }
+		wikiLog.push(`${slug}\twiki-link\t${url}`);
+		return `<a href="${url.replace(/&(?!amp;)/g, '&amp;')}">${label.trim()}</a>`;
+	});
+}
+// Third-party/inline <script> is removed (privacy/security) and logged.
+export const scriptLog = [];
+export function stripScripts(c, slug = '') {
+	return c.replace(/<script\b[\s\S]*?<\/script>/gi, (m) => { scriptLog.push(`${slug}\t${m.replace(/\s+/g, ' ').slice(0, 200)}`); return ''; });
+}
 export function wpautop(pee) {
 	if (!pee.trim()) return '';
 	pee = pee.replace(/\r\n?/g, '\n') + '\n';
@@ -37,8 +52,10 @@ export function wpautop(pee) {
 if (process.argv[1] && process.argv[1].endsWith('autop-wxr.mjs')) {
 	const x = fs.readFileSync(inp, 'utf8');
 	const parts = x.split('<item>');
-	const done = parts.map((it, i) => i === 0 ? it : it.replace(/(<content:encoded><!\[CDATA\[)([\s\S]*?)(\]\]><\/content:encoded>)/, (_, a, c, z) => a + wpautop(fixEmbeds(c, (it.match(/<wp:post_name><!\[CDATA\[(.*?)\]\]>/) || [])[1])) + z));
+	const done = parts.map((it, i) => i === 0 ? it : it.replace(/(<content:encoded><!\[CDATA\[)([\s\S]*?)(\]\]><\/content:encoded>)/, (_, a, c, z) => a + wpautop(stripScripts(fixWiki(fixEmbeds(c, (it.match(/<wp:post_name><!\[CDATA\[(.*?)\]\]>/) || [])[1]), (it.match(/<wp:post_name><!\[CDATA\[(.*?)\]\]>/) || [])[1]), (it.match(/<wp:post_name><!\[CDATA\[(.*?)\]\]>/) || [])[1])) + z));
 	fs.writeFileSync(out, done.join('<item>'));
 	fs.writeFileSync(out.replace(/\.xml$/, '-embeds.tsv'), embedLog.join('\n') + '\n');
-	console.log('autop written', out, 'embeds handled:', embedLog.length);
+	fs.writeFileSync(out.replace(/\.xml$/, '-wiki.tsv'), wikiLog.join('\n') + '\n');
+	fs.writeFileSync(out.replace(/\.xml$/, '-scripts-removed.tsv'), scriptLog.join('\n') + '\n');
+	console.log('autop written', out, 'embeds:', embedLog.length, 'wiki links:', wikiLog.length, 'scripts removed:', scriptLog.length);
 }

@@ -17,7 +17,3 @@ Vous y découvrirez la [blogopole](http://www.observatoire-presidentielle.fr/?pa
 [![blogopole](./blogopole.png)](http://www.observatoire-presidentielle.fr/?pageid=3)
 
 Et le µtendancologue à intégrer sur votre site:
-
-<script src="http://observatoire-presidentielle.fr/flash/embed.js" type="text/javascript"></script>
-
-<script type="text/javascript">tendancologue(12,0,1,400);</script>
