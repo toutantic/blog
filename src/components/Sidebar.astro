@@ -1,0 +1,48 @@
+---
+import { allCategories, allMonths, categoryName, getPosts, inCategory, inMonth, monthLabel, monthUrl } from '../lib/posts';
+const posts = await getPosts();
+const cats = allCategories(posts).map((c) => ({ c, n: inCategory(posts, c).length })).sort((a, b) => categoryName(a.c).localeCompare(categoryName(b.c), 'fr', { sensitivity: 'base' }));
+const months = allMonths(posts);
+const years = [...new Set(months.map((m) => m.slice(0, 4)))];
+---
+
+<aside class="sidebar" aria-label="Colonne latérale">
+	<section>
+		<h2>Recherche</h2>
+		<form action="/search/" method="get" role="search">
+			<label class="sr-only" for="sb-q">Rechercher dans le blog</label>
+			<input id="sb-q" type="search" name="q" placeholder="Rechercher…" required />
+			<button type="submit">OK</button>
+		</form>
+	</section>
+	<section>
+		<h2>Catégories</h2>
+		<ul>
+			{cats.map(({ c, n }) => <li><a href={`/category/${c}/`}>{categoryName(c)}</a> <span class="n">({n})</span></li>)}
+		</ul>
+	</section>
+	<section>
+		<h2>Archives</h2>
+		{years.map((y, i) => (
+			<details open={i === 0}>
+				<summary>{y}</summary>
+				<ul>
+					{months.filter((m) => m.startsWith(y)).map((m) => <li><a href={monthUrl(m)}>{monthLabel(m)}</a> <span class="n">({inMonth(posts, m).length})</span></li>)}
+				</ul>
+			</details>
+		))}
+	</section>
+</aside>
+<style>
+	.sidebar { font-size: 0.8em; line-height: 1.5; }
+	.sidebar h2 { font-size: 1.2em; margin: 0 0 0.4em; }
+	.sidebar section { margin-bottom: 2em; }
+	.sidebar ul { list-style: none; margin: 0; padding: 0; }
+	.sidebar li { padding: 0.1em 0; }
+	.sidebar .n { color: rgb(var(--gray)); }
+	.sidebar summary { cursor: pointer; font-weight: 700; padding: 0.15em 0; }
+	.sidebar details ul { padding-left: 1em; }
+	form { display: flex; gap: 0.4em; }
+	input[type='search'] { flex: 1; min-width: 0; padding: 0.3em 0.5em; border: 1px solid rgb(var(--gray-light)); border-radius: 4px; }
+	button { padding: 0.3em 0.8em; border: 0; border-radius: 4px; background: var(--accent); color: white; cursor: pointer; }
+</style>

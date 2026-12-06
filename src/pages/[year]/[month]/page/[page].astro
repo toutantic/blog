@@ -1,0 +1,16 @@
+---
+import ListPage from '../../../../components/ListPage.astro';
+import { SITE_TITLE } from '../../../../consts';
+import { allMonths, extraPages, getPosts, inMonth, monthLabel, pageCount, slicePage } from '../../../../lib/posts';
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return allMonths(posts).flatMap((ym) => {
+		const mine = inMonth(posts, ym);
+		return extraPages(mine.length).map((page) => ({ params: { year: ym.slice(0, 4), month: ym.slice(5), page: String(page) }, props: { ym, page, posts: slicePage(mine, page), total: pageCount(mine.length) } }));
+	});
+}
+const { ym, page, posts, total } = Astro.props;
+const heading = `Archives : ${monthLabel(ym)}`;
+---
+
+<ListPage title={`${heading} – page ${page} – ${SITE_TITLE}`} heading={heading} description={heading} posts={posts} current={page} total={total} base={`/${ym.replace('-', '/')}`} />

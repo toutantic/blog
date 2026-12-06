@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
 import { SITE_LANG } from '../consts';
 
 interface Props {
@@ -23,9 +24,12 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 	</head>
 	<body>
 		<Header />
-		<main>
-			<slot />
-		</main>
+		<div class="layout">
+			<main>
+				<slot />
+			</main>
+			<Sidebar />
+		</div>
 		<Footer />
 		{beacon && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>}
 	</body>

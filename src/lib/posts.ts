@@ -39,3 +39,11 @@ export function relatedPosts(all: Post[], post: Post, n = 3): Post[] {
 		.map((p) => ({ p, score: mine.reduce((s, c) => s + (p.data.categories.includes(c) ? 1 / Math.log(2 + (freq.get(c) ?? 1)) : 0), 0), dt: Math.abs(p.data.pubDate.valueOf() - t) }))
 		.sort((a, b) => b.score - a.score || a.dt - b.dt).slice(0, n).map((x) => x.p);
 }
+
+// Monthly archives (WordPress /YYYY/MM/). The month is the Paris-local one, like WordPress and FormattedDate.
+const monthFmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', timeZone: 'Europe/Paris' });
+export const monthOf = (p: Post) => monthFmt.format(p.data.pubDate).slice(0, 7); // 'YYYY-MM'
+export const inMonth = (posts: Post[], ym: string) => posts.filter((p) => monthOf(p) === ym);
+export const allMonths = (posts: Post[]) => [...new Set(posts.map(monthOf))].sort().reverse(); // newest first
+export const monthUrl = (ym: string) => `/${ym.replace('-', '/')}/`;
+export const monthLabel = (ym: string) => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', timeZone: 'UTC' });
