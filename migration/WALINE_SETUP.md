@@ -4,7 +4,7 @@ Status: **pilot**. The Waline Workers starter (`walinejs/cloudflare-starter`, `@
 
 ## What the site already does
 - `src/components/Comments.astro` loads `@waline/client` lazily when the section scrolls into view. It renders only if `PUBLIC_WALINE_SERVER_URL` is set at build time (`https://blogcomments-staging.toutantic.net` for staging, `https://blogcomments.toutantic.net` for production).
-- The client sets no third-party calls: emoji (unpkg), image upload, search, reactions and page-view counter are off. **Avatars are chosen by the server**, see `GRAVATAR_STR` below.
+- The client sets no third-party calls: emoji (unpkg), image upload, search, reactions and page-view counter are off. **Decisions (human, 2026-12-06): no avatar service, no email notifications, comment form stays visible on posts closed in WordPress.** Avatars are hidden by CSS and any avatar `<img>` is removed by a MutationObserver; visitor login is disabled in the client (`login: 'disable'`, the admin uses `/ui/`); the email field is optional (`requiredMeta: ['nick']`).
 - **Page key.** Each comment is stored under a key (`url`). The importer stores `new URL(<item link>).pathname` of the WXR, e.g. `/2005-12-16-224-pedophilie-…/`: origin stripped, query and hash dropped, **trailing slash kept**, no lowercasing, no decoding. The server does **no normalisation** (exact string match). `src/lib/comment-key.ts` (`commentKey(post)`) reproduces this from the front matter (`legacyUrl` for migrated posts, `/<slug>/` for new ones), never from the browser URL. `migration/tests/comment-key.test.ts` checks it against all 222 items of `comments-import.xml` (`node --test migration/tests/comment-key.test.ts`, 3 tests pass).
 - `private/comments-import.xml`: **627 approved `comment` items on 222 posts**, 0 threaded. Differences from `comments-approved.xml`: only `comment_date_gmt` was converted from Paris local time to true UTC (the importer reads it as UTC; same issue as post dates). Rebuild with `node migration/scripts/build-comments-import.mjs ../private/comments-approved.xml ../private/comments-import.xml`. It holds emails and IPs: keep it out of Git (it is in `private/`).
 
@@ -24,9 +24,8 @@ Names from the `@waline/worker` README (Workers) and the Node env reference. The
 | Site | `SITE_NAME=Toutantic`, `SITE_URL=https://blog.toutantic.net` | |
 | Spam filter | `AKISMET_KEY=<your key>` | the Node docs say Akismet is on by default with a shared key, the Worker README says to set the key to enable it: set your own key explicitly |
 | Captcha | `TURNSTILE_KEY`, `TURNSTILE_SECRET` | create a Turnstile widget for the two domains |
-| Email notifications | **`RESEND_API_KEY` (secret)** + `SENDER_EMAIL` (a sender verified in Resend), optional `SENDER_NAME`; `AUTHOR_EMAIL=<your address>` to be notified of new comments | **SMTP is not the documented path on Workers** (`SMTP_*` is Node-server only; the docs are silent on TCP sockets). The README says "Configure Resend or provide a `services.notification` implementation" |
-| Sign-up verification and password reset links | `SERVER_URL=https://blogcomments-staging.toutantic.net` | |
-| Avatars | `GRAVATAR_STR` (Node default is libravatar) | **Privacy decision for you:** with the default, every reader's browser requests avatar images from a third party. The README says Workers should use `services.avatar`; whether `GRAVATAR_STR`/`AVATAR_PROXY` work on Workers is undocumented |
+| Email notifications | **none (decision)**: set `DISABLE_AUTHOR_NOTIFY=true`, set no `RESEND_API_KEY`, `SENDER_EMAIL`, `AUTHOR_EMAIL` or `SERVER_URL` | with review mode on you read new comments in the admin (`/ui/`). Consequence: no password-reset mails for the admin account, so keep the password safe. If you want mail later: Resend is the documented Workers path (`SMTP_*` is Node-only) |
+| Avatars | none (decision) | handled in the client (see above). Check 9 below verifies that the browser makes no avatar request; if one still appears, tell me and we configure the server side (`GRAVATAR_STR`/`services.avatar`, undocumented on Workers) |
 | Rate limit | `IPQPS` | not documented for Workers: test |
 | Blocklist of words | none documented | rely on Akismet and review mode |
 | Close registration | none documented | see Open points |
@@ -42,15 +41,15 @@ The importer is in the Waline admin UI (`/ui/` → Management → Migration → 
 2. **Spot-check 20 posts** (list in `REPORT.md`, Phase 9): each shows the same comments as the WordPress page (count, author, date, order). Dates are shown in your browser's zone: compare with the WP page.
 3. **Threading**: write a comment, reply to it, check the reply is nested.
 4. **Spam handling**: post an obvious spam text and a link-heavy comment: with Akismet and review mode it must not appear publicly. Check what the admin sees.
-5. **Email notifications**: new comment → you receive a mail (Resend); reply → the commenter receives one. Check sender, spam folder, and a link in the mail pointing to the right site.
+5. **Email notifications are off**: post a comment and check that it shows under *Waiting* in the admin (review mode) and that no email is sent or expected.
 6. **Captcha** (Turnstile) shows and blocks a script-less submit.
-7. **Login**: register a second test user in a private window on `staging.toutantic.net`; check the cookie works across the two staging domains.
-8. **Closed comments**: see below.
-9. **No third-party calls**: open the browser network tab on a post: only `staging.toutantic.net` and `blogcomments-staging.toutantic.net` (plus avatars if you kept the default).
+7. **Admin login** at `/ui/` works; the comment form has no login button.
+8. **Closed comments**: accepted (the form shows on those 41 posts).
+9. **No third-party calls**: open the browser network tab on a post with comments: only `staging.toutantic.net` and `blogcomments-staging.toutantic.net`, no avatar image.
 
 ## Open points / risks
-- **Comments closed in WordPress**: 41 published posts have comments closed (`migration/closed-comment-posts.txt`); 20 *with* existing comments need to keep displaying them. Waline has no per-page switch I could find, so after migration those posts will show the comment form. Options: accept it, or hide the form for those slugs (I can add a `commentsClosed` front-matter flag and a CSS rule). Your decision.
+- **Comments closed in WordPress (decision: accept the form)**: 41 published posts have comments closed (`migration/closed-comment-posts.txt`); 20 *with* existing comments need to keep displaying them. Waline has no per-page switch I could find, so after migration those posts will show the comment form. Options: accept it, or hide the form for those slugs (I can add a `commentsClosed` front-matter flag and a CSS rule). Your decision.
 - **Registration cannot be closed** as far as the docs say. With `COMMENT_AUDIT=true` nothing is published without your approval, which limits the impact.
-- **Email on Workers** (Resend) and **Akismet/Turnstile on Workers** are the likeliest failure points. Per the plan: if they do not work on staging, stop and report; Garrul is the fallback.
+- **Akismet/Turnstile on Workers** are the likeliest failure points. Per the plan: if they do not work on staging, stop and report; Garrul is the fallback.
 - **Importer details I could not verify**: size limits (none found), the code that rebuilds parent links (`relationships.js`, not read; irrelevant here as no comment is threaded), and a possible crash if a comment has no date at all (all 627 have one).
 - The importer deletes comments on every run: the cutover's "final delta" (CUTOVER.md) means re-importing a fresh full export, not appending.

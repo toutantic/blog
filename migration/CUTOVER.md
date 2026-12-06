@@ -5,7 +5,7 @@ Do this only after Phase 10 (staging) is signed off. Everything marked **[you]**
 ## T-1 day
 - [ ] Staging: `npm run check:urls -- https://staging.toutantic.net` has **0 failures** (rewrite `old_url`s to the staging host), the 20 posts in `sample-20.txt` compared visually, comments tested end to end (`WALINE_SETUP.md` §4), mobile checked.
 - [ ] Lower the TTL of the `blog.toutantic.net` DNS record (e.g. 300 s) **[you]**. Confirm the zone is on Cloudflare.
-- [ ] Have the Resend sender, Turnstile and Akismet keys ready for the production Waline.
+- [ ] Have the Turnstile and Akismet keys ready for the production Waline (no email service: notifications are off by decision).
 
 ## Cutover day
 1. **Close comments in WordPress** (Settings → Discussion) **[you]**.

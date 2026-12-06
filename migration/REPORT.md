@@ -312,3 +312,7 @@ Compare with the live site through the tunnel: `ssh -p 421 -L 4321:127.0.0.1:432
 1. Lighthouse: install Chrome in user space here, or run it yourself on staging?
 2. Waline decisions from Phase 7 (avatars, posts with closed comments, Resend account).
 3. Phase 10 (staging) needs you: `DEPLOY.md` → `wrangler deploy --env staging`, then `check:urls` against `https://staging.toutantic.net` and the `WALINE_SETUP.md` §4 checks.
+
+## Human decisions after Phase 9 (2026-12-06)
+- Visual check of the 20 posts: all good. Lighthouse: the human runs it (staging). Push: approved.
+- Comments: **no email notifications, no avatar service, comment form stays on posts closed in WordPress**. Applied: client `login: 'disable'`, optional email, avatars hidden and removed client-side; `WALINE_SETUP.md` and `CUTOVER.md` updated (Resend no longer needed; `DISABLE_AUTHOR_NOTIFY=true`).

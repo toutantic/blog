@@ -31,9 +31,11 @@ const serverURL = import.meta.env.PUBLIC_WALINE_SERVER_URL; // e.g. https://blog
 				comment: false,
 				reaction: false,
 				noCopyright: true,
-				login: 'enable',
-				requiredMeta: ['nick', 'mail'],
+				login: 'disable', // no visitor accounts: no email flow, nothing to verify
+				requiredMeta: ['nick'], // email stays optional (less personal data)
 			});
+			// No avatar service (decision): hide avatars and drop any <img> the widget inserts so the browser makes no third-party request.
+			new MutationObserver((muts) => { for (const m of muts) m.addedNodes.forEach((n) => { if (n instanceof Element) n.querySelectorAll('.wl-avatar img, img.wl-user-avatar').forEach((i) => i.remove()); }); }).observe(el, { childList: true, subtree: true });
 		};
 		const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '400px' });
 		io.observe(el);
@@ -42,4 +44,6 @@ const serverURL = import.meta.env.PUBLIC_WALINE_SERVER_URL; // e.g. https://blog
 <style>
 	.comments { margin-top: 3em; }
 	.hint { color: rgb(var(--gray)); }
+	.comments :global(.wl-avatar) { display: none; }
+	.comments :global(.wl-card) { margin-left: 0; }
 </style>
