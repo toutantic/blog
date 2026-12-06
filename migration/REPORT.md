@@ -206,9 +206,10 @@ Run: `migration/scripts/convert.sh` (all 454 posts) then `migration/scripts/clea
 - Log replay (15 days): of 4,021 hits on legacy bare queries (`/?2005/…`, `/?post/…`), **3,925 redirect to the right post**; 96 are keyword queries (`/?tag/DRM`, `/?Dadvsi`) with no target and keep serving the home page, as WordPress did.
 - Worker load estimate: home page views (about 5,600 human in 15 days) + legacy query hits: a few hundred per day, far below the Free plan's 100,000 requests/day.
 
-## Decisions for the human
-1. **Date archives → home (301).** Matches your decision, but `/2005/05/` to `/` is not a "closest page". OK?
-2. **27 empty categories** (`/category/<empty>/`) return 404 (not in the old sitemap). OK, or redirect to `/`?
-3. **Keyword queries** such as `/?tag/DRM`: keep serving the home page, or 301 to the `drm` category?
-4. **`/wp-login.php` is requested ~1,800 times per 15 days**: it returns 410 from the Worker (cheap). OK.
-5. **Staging noindex**: `npm run build:staging` writes `dist/_headers` and a Disallow-all `robots.txt` in `dist/` (not in `public/`, so the repo stays clean). Production builds write nothing.
+## Decisions (human, 2026-12-06) — Phase 5 approved
+1. Date archives → `/` (301): accepted.
+2. 27 empty categories → `/` (301): 27 static rules added.
+3. Keyword queries (`/?tag/DRM`, `/?Dadvsi`, `?tag=P2P`) → the category with the same name (Worker, name normalised); names with no category (e.g. `Stop DRM`) still serve the home page.
+4. `/wp-login.php` and `/xmlrpc.php` → 410 from the Worker: accepted.
+5. Staging noindex: `npm run build:staging` writes `dist/_headers` and a Disallow-all `robots.txt` (not `public/`); production builds write nothing.
+Final numbers: `url-map.csv` 2,534 rows (597×200, 1,933×301, 4×410); `_redirects` 45 static + 11 dynamic rules; `check-urls` local: 2,533 pass, 1 expected failure (`/?s=drm`, needs `/search/` from Phase 6).

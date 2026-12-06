@@ -7,6 +7,7 @@ interface Env { ASSETS: Fetcher; NOINDEX?: string }
 const slugs = new Set<string>(data.slugs);
 const ids = data.ids as Record<string, string>;
 const cats = data.cats as Record<string, string>;
+const catByNorm = data.catByNorm as Record<string, string>;
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const byDate = new Map<string, string[]>();
 for (const s of slugs) { const m = s.match(/^(\d{4}-\d\d-\d\d)-(.*)$/); if (m) (byDate.get(m[1]) ?? byDate.set(m[1], []).get(m[1])!).push(m[2]); }
@@ -29,12 +30,15 @@ export function legacy(url: URL): string | null | 'gone404' {
 	if (sp.has('p')) { const s = ids[sp.get('p') ?? '']; return s ? `/${s}/` : 'gone404'; }
 	if (sp.has('page_id') || sp.has('attachment_id')) return '/';
 	if (sp.has('cat')) { const s = cats[sp.get('cat') ?? '']; return s ? `/category/${s}/` : '/'; }
-	if (sp.has('tag') || sp.has('m')) return '/';
+	if (sp.has('tag')) { const c = catByNorm[norm(sp.get('tag') ?? '')]; return c ? `/category/${c}/` : '/'; }
+	if (sp.has('m')) return '/';
 	if (sp.has('author')) return '/author/aurel/';
 	if (!raw.includes('=')) { // Dotclear-style bare query
 		let q = raw; try { q = decodeURIComponent(raw); } catch { /* keep raw */ }
 		if (/^feed\/(atom|rss2?|rdf)\/?$/i.test(q)) return '/rss.xml';
 		const s = dotclear(q); if (s) return `/${s}/`;
+		// keyword queries (?tag/DRM, ?Dadvsi) -> the category with the same name, else the home page
+		const c = catByNorm[norm(q.replace(/^(tag|category)\//i, ''))]; if (c) return `/category/${c}/`;
 	}
 	return null; // anything else (?replytocom=…, junk) is served as the home page, like WordPress did
 }
