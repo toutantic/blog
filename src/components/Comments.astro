@@ -1,0 +1,45 @@
+---
+// Waline comments, lazy-loaded when the section scrolls into view. The page key comes from front matter (commentKey), never from the URL.
+interface Props { path: string }
+const { path } = Astro.props;
+const serverURL = import.meta.env.PUBLIC_WALINE_SERVER_URL; // e.g. https://blogcomments.toutantic.net ; nothing renders without it
+---
+
+{serverURL && (
+	<section id="comments" class="comments" data-path={path} data-server={serverURL}>
+		<h2>Commentaires</h2>
+		<div id="waline"><p class="hint">Les commentaires se chargent en bas de page.</p></div>
+		<noscript>Les commentaires nécessitent JavaScript.</noscript>
+	</section>
+)}
+<script>
+	const el = document.getElementById('comments');
+	if (el) {
+		const load = async () => {
+			const [{ init }] = await Promise.all([import('@waline/client'), import('@waline/client/style')]);
+			init({
+				el: '#waline',
+				serverURL: el.dataset.server!,
+				path: el.dataset.path!,
+				lang: 'fr-FR',
+				dark: false,
+				// no third-party calls from the browser: no emoji CDN (unpkg), no image upload, no search widget, no page-view counter
+				emoji: false,
+				search: false,
+				imageUploader: false,
+				pageview: false,
+				comment: false,
+				reaction: false,
+				noCopyright: true,
+				login: 'enable',
+				requiredMeta: ['nick', 'mail'],
+			});
+		};
+		const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '400px' });
+		io.observe(el);
+	}
+</script>
+<style>
+	.comments { margin-top: 3em; }
+	.hint { color: rgb(var(--gray)); }
+</style>

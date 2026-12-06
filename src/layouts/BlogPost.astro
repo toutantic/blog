@@ -5,10 +5,12 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Base from './Base.astro';
 import { categoryName, authorName } from '../lib/posts';
 import RelatedPosts from '../components/RelatedPosts.astro';
+import Comments from '../components/Comments.astro';
+import { commentKey } from '../lib/comment-key';
 import type { Post } from '../lib/posts';
 
 type Props = CollectionEntry<'blog'>['data'] & { related?: Post[] };
-const { related = [], title, seoTitle, description, pubDate, updatedDate, heroImage, heroAlt, categories, author } = Astro.props;
+const { related = [], slug, legacyUrl, title, seoTitle, description, pubDate, updatedDate, heroImage, heroAlt, categories, author } = Astro.props;
 ---
 
 <Base title={seoTitle ?? title} description={description} ogType="article">
@@ -28,6 +30,7 @@ const { related = [], title, seoTitle, description, pubDate, updatedDate, heroIm
 			</div>
 			<slot />
 			<RelatedPosts posts={related} />
+			<Comments path={commentKey({ slug, legacyUrl })} />
 		</div>
 	</article>
 </Base>
