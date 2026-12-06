@@ -1,0 +1,29 @@
+{
+  // Static site + redirect Worker. See migration/DEPLOY.md. NEVER deploy without the human's approval.
+  "name": "blog",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-06",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash",
+    // Only these paths invoke the Worker. NEVER true or "/*": every page view would be billed.
+    "run_worker_first": ["/", "/index.php", "/wp-login.php", "/xmlrpc.php", "/wp-admin/*"]
+  },
+  "env": {
+    "staging": {
+      "name": "blog-staging",
+      "main": "worker/index.ts",
+      "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "not_found_handling": "404-page",
+        "html_handling": "force-trailing-slash",
+        "run_worker_first": ["/", "/index.php", "/wp-login.php", "/xmlrpc.php", "/wp-admin/*"]
+      },
+      "vars": { "NOINDEX": "1" },
+      "routes": [{ "pattern": "staging.toutantic.net", "custom_domain": true }]
+    }
+  }
+}

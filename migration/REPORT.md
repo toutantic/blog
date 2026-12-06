@@ -180,3 +180,35 @@ Run: `migration/scripts/convert.sh` (all 454 posts) then `migration/scripts/clea
 ## Still open
 - Link-only references to images that were never on disk stay removed (decision 3 in Phase 0).
 - No Gutenberg comments, no shortcodes, no unknown shortcodes: nothing to list.
+
+---
+
+# Phase 5: URLs and redirects (2026-12-06) — awaiting approval
+
+## Verified Cloudflare facts (docs read 2026-12-06, not memory)
+- `_redirects`: only 301/302/303/307/308 and 200 (relative proxy). **404 and 410 are not supported**, so the `410` answers are produced by the Worker.
+- Splat `*` is greedy over several segments (one per rule); placeholder `:name` stops at `/`. Limits: 2,000 static + 100 dynamic rules, 1,000 characters per rule. Top-most matching rule wins; static before dynamic. Query-parameter matching is unsupported, so query-string URLs need the Worker.
+- Trailing-slash matching of `_redirects` is **undocumented**: I wrote both `/feed/` and `/feed`. Local `wrangler dev` behaves as expected; **must be re-verified on staging**.
+- `_headers` (`X-Robots-Tag` works, 100 rules max) is **not applied to Worker-generated responses**, so the Worker also adds `X-Robots-Tag: noindex` when `NOINDEX=1` (staging only).
+
+## Design (as built)
+| Layer | What |
+|---|---|
+| Same URL, no redirect | home, 454 posts, 11 categories (+ pagination), author (+ pagination), `/page/N/` |
+| Old media | `images/` and `public/` copied to `public/`: **same URLs, no redirect** (156 files, 4.3 MB; the dot-prefixed thumbnails were already 404 on the live site and are not copied). `/blog/images/*` → 301 `/images/*` |
+| `public/_redirects` (18 static + 11 dynamic rules, free) | `/feed/`, `/comments/feed/`, `/rss.php` → `/rss.xml`; category/author feeds → `/rss.xml`; **per-post `/<slug>/feed/` → `/<slug>/`**; WP sitemaps and `/sitemap.xml` → `/sitemap-index.xml`; year archives `/2005/` and `/2005/*` (month, day, pagination) → `/` |
+| Worker `worker/index.ts` (`run_worker_first`: `/`, `/index.php`, `/wp-login.php`, `/xmlrpc.php`, `/wp-admin/*`) | `?p=`, `?page_id=`, `?attachment_id=`, `?cat=`, `?tag=`, `?author=`, `?m=`, `?feed`, `?s=` → `/search/?q=`; **Dotclear forms** `/?YYYY%2FMM%2FDD%2F…`, `/?post/…`, `/index.php?…`, `/?feed/atom`; 410 for `/wp-login.php`, `/xmlrpc.php`, `/wp-admin/*`; unknown `?p=` → 404 |
+| Not in the Worker | `/page/*`: `/page/N/?junk` stays a plain 200 asset (about 54,000 crawler hits in 15 days would otherwise be billed) |
+
+## Numbers
+- `migration/url-map.csv`: **2,485 rows**: 597 `200`, 1,884 `301`, 4 `410`.
+- `check-urls.mjs` against local `wrangler dev`: **2,484 of 2,485 pass**. The one failure, `/?s=drm → /search/?q=drm`, fails only because `/search/` is built in Phase 6.
+- Log replay (15 days): of 4,021 hits on legacy bare queries (`/?2005/…`, `/?post/…`), **3,925 redirect to the right post**; 96 are keyword queries (`/?tag/DRM`, `/?Dadvsi`) with no target and keep serving the home page, as WordPress did.
+- Worker load estimate: home page views (about 5,600 human in 15 days) + legacy query hits: a few hundred per day, far below the Free plan's 100,000 requests/day.
+
+## Decisions for the human
+1. **Date archives → home (301).** Matches your decision, but `/2005/05/` to `/` is not a "closest page". OK?
+2. **27 empty categories** (`/category/<empty>/`) return 404 (not in the old sitemap). OK, or redirect to `/`?
+3. **Keyword queries** such as `/?tag/DRM`: keep serving the home page, or 301 to the `drm` category?
+4. **`/wp-login.php` is requested ~1,800 times per 15 days**: it returns 410 from the Worker (cheap). OK.
+5. **Staging noindex**: `npm run build:staging` writes `dist/_headers` and a Disallow-all `robots.txt` in `dist/` (not in `public/`, so the repo stays clean). Production builds write nothing.

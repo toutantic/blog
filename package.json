@@ -10,7 +10,11 @@
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1",
     "astro": "astro",
-    "build:fixtures": "CONTENT_DIR=./migration/fixtures/blog astro build"
+    "build:fixtures": "CONTENT_DIR=./migration/fixtures/blog astro build",
+    "build:staging": "STAGING=1 astro build && STAGING=1 node migration/scripts/write-headers.mjs dist",
+    "redirects": "node migration/scripts/build-redirects.mjs ../private/inventory .",
+    "check:links": "node migration/scripts/check-links.mjs dist",
+    "check:urls": "node migration/scripts/check-urls.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -18,5 +22,8 @@
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14",
     "sharp": "^0.35.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
   }
 }
