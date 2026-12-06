@@ -259,3 +259,56 @@ Nothing was deployed or imported. Details and checks: `migration/WALINE_SETUP.md
 3. **Avatars**: the default calls a third party (libravatar) from every reader's browser. Your call (privacy vs. nicer avatars).
 4. **41 posts have comments closed in WordPress, 20 of them with existing comments**: Waline will still show the form there. Options in `WALINE_SETUP.md`.
 5. The import wipes existing comments, so the final delta at cutover is a full re-import.
+
+
+---
+
+# Phase 8 (Cloudflare configuration) and Phase 9 (verification) — 2026-12-06, awaiting the human
+
+Nothing is deployed. `npm run build` produces a complete `dist/` (1,326 files, 18 MB: 599 pages, `_redirects`, `pagefind/`, `rss.xml`, `sitemap-index.xml`, `404.html`, old media). Docs written: `DEPLOY.md`, `CUTOVER.md`, `WALINE_SETUP.md`.
+
+## Phase 9 results (numbers)
+| Check | Result |
+|---|---|
+| Every `old_url` of `url-map.csv` (against local `wrangler dev`) | **2,534 / 2,534 OK**: 597 return 200, 1,933 return 301 to a URL that returns 200 (one hop), 4 return the agreed 410 |
+| Internal links in `dist/` | **599 pages, 11,084 links, 0 broken** |
+| Published WP posts = Markdown posts with `draft: false` | **454 = 454** |
+| Categories (posts per category, category pages) | 11 with posts, **0 differences** with WP; 11 pages built |
+| Per post: title, local date/time, slug, wpId | **454 / 454 identical** to WP |
+| Word count within ±5% of WP text | 435 of 454. 19 outliers (`word-outliers.tsv`): 16 are Dotclear wiki-syntax posts (URLs counted as words in the source, now link targets), 3 are the posts whose Flash embed became a visible "[Contenu Flash externe, plus disponible]" line (`2007-07-25-423-thomas`, `2008-04-18-450-travel-iq-challenge`, `2008-07-28-super-comic-sans-ms`). No text lost |
+| Comments | `comments-import.xml` = **627** = approved comments on published posts (1,261 − 634 not attached to a post: 622 duplicates, 12 spam). Waline key test: 222/222 posts |
+| RSS | well-formed, 10 items, full content, 10 WordPress GUIDs |
+| Sitemap | 597 URLs, all built, none redirected, no `/search/` or 404 |
+| Basic HTML audit (`audit-lite.mjs`: lang, title, description, canonical/noindex, viewport, one `h1`, `alt` on images, OG) | OK on home, a post with image, a post with embed, category, author, page 2, search, 404. Fixed during the audit: the home page had no `h1` |
+| Secrets / personal data in Git | none: `private/` is untracked, `git log -p` has no DB password, no commenter data (the only hits are code naming DB columns) |
+
+**Not done: Lighthouse.** It needs a Chrome binary that this host does not have, and downloading one (about 150 MB) onto the production host seemed wrong without your OK. Run it from your machine against staging, or tell me to install it in user space.
+
+## Sample of 20 posts for your visual comparison (seed 20261206)
+Compare with the live site through the tunnel: `ssh -p 421 -L 4321:127.0.0.1:4321 apelletier@137.74.40.16`, then `http://localhost:4321` (the preview server is on 127.0.0.1:4321; it serves the current `dist/`, comments are hidden because no Waline URL is set).
+1. `/2004-10-20-23-firefox-extensions-la-liste/`
+2. `/2004-10-27-30-declare-hollywood-irrecevable-en-sa-constitution-de-partie-civile/`
+3. `/2004-11-30-63-la-terre-vue-de-lespace/`
+4. `/2005-01-04-86-pricenoia/`
+5. `/2005-02-03-100-gmail-on-approche-de-la-fin-de-la-beta/`
+6. `/2005-09-24-193-notre-internet/`
+7. `/2005-10-23-206-intelligence-artificielle/`
+8. `/2005-12-16-225-redaction-des-lois/`
+9. `/2005-12-24-229-dadvsi-implosion-parlementaire/`
+10. `/2006-01-04-235-blogtoutanticnet/`
+11. `/2006-02-03-270-lintelligence-economique/`
+12. `/2006-03-07-291-l-internet-equitable/`
+13. `/2006-03-22-307-apple-reagit-au-projet-de-loi-dadvsi/`
+14. `/2006-03-23-308-dadvsi-la-petition/`
+15. `/2006-05-23-338-quand-segolene-et-nicolas-telechargent/`
+16. `/2007-01-21-393-buzztrack-suivez-le-buzz/`
+17. `/2007-07-05-421-double-zeugma/`
+18. `/2008-03-21-446-jiwa-monte-le-volume/`
+19. `/2008-08-31-qu-est-qu-internet/`
+20. `/2009-04-10-depute-ump-404-not-found/`
+(also in `migration/sample-20.txt`). Please check: text and paragraphs, images, links, code/embeds, French accents, categories at the bottom, the date shown.
+
+## Decisions / open points
+1. Lighthouse: install Chrome in user space here, or run it yourself on staging?
+2. Waline decisions from Phase 7 (avatars, posts with closed comments, Resend account).
+3. Phase 10 (staging) needs you: `DEPLOY.md` → `wrangler deploy --env staging`, then `check:urls` against `https://staging.toutantic.net` and the `WALINE_SETUP.md` §4 checks.
