@@ -10,7 +10,7 @@ wpId: 1367
 legacyUrl: "https://blog.toutantic.net/2006-01-15-255-dadvsi-le-traite-de-l-ompi-de-1997/"
 ---
 
-Bon vous avez [fini de tout lire](http://blog.toutantic.net/index.php?2006/01/14/253-dadvsi-la-visite-guidee)? Pas évident de s'y retrouver. Je vais essayer de mettre le doigt sur le coeur du problème. Pour cela il faut remonter à l'origine. C'est à dire le traité de l'OMPI de 1997.
+Bon vous avez [fini de tout lire](/2006-01-14-253-dadvsi-la-visite-guidee/)? Pas évident de s'y retrouver. Je vais essayer de mettre le doigt sur le coeur du problème. Pour cela il faut remonter à l'origine. C'est à dire le traité de l'OMPI de 1997.
 
 <!--more-->
 

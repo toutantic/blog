@@ -12,7 +12,7 @@ legacyUrl: "https://blog.toutantic.net/2006-09-05-354-magnetoscope-numerique-che
 
 Ca MARCHE!!!!!!!
 
-On l'[attendait depuis plus d'un an](http://blog.toutantic.net/index.php?2005/06/27/179-freebox-media-center-et-hyperdistribution)
+On l'[attendait depuis plus d'un an](/2005-06-27-179-freebox-media-center-et-hyperdistribution/)
 
 Enregistrement en direct, en différé, timeshifting, tout y est. Le disque dur de la freebox est accessible par ftp, on peut donc rapatrier les émissions enregistrées mais aussi enyoyer vers la freebox un fichier vidéo que l'on lira plus tard. C'est beaucoup plus efficace que la combinaison freeplayer/multiposte.
 

@@ -96,7 +96,7 @@ Par François Cointe:
 ### Pour aller plus loin
 
 Pas assez de lecture? Jettez un oeil en haut à gauche de cette page:  
-[Livre](http://blog.toutantic.net/index.php?2005/03/16/131-livres)  
-[Articles](http://blog.toutantic.net/index.php?2004/12/05/66-articles-de-references)
+[Livre](/2005-03-16-131-livres/)  
+[Articles](/2004-12-05-66-articles-de-references/)
 
 J'ai regroupé dans ces 2 pages les livres et les articles qui ont forgé ma culture de la société de l'information la connaissance. Si ce projet prétend traiter le problème du droit d'auteur dans la socièté de l'information, il serait peut-être bon de faire référence à des personnes qui font autorité dans le domaine: Castells, Lessig, John Perry Barlow, Jeremy Rifkin, Philippe Aigrain, Florent Latrive et bien d'autres...

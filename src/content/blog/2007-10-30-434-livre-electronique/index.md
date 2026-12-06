@@ -10,7 +10,7 @@ wpId: 1249
 legacyUrl: "https://blog.toutantic.net/2007-10-30-434-livre-electronique/"
 ---
 
-Voila [un moment que j'attendais](http://blog.toutantic.net/index.php?2006/09/22/359-ereader) ça: un livre électronique (e-ink) à un prix abordable.
+Voila [un moment que j'attendais](/2006-09-22-359-ereader/) ça: un livre électronique (e-ink) à un prix abordable.
 
 Il y avait bien [l'iliad de disponible depuis un moment](http://www.4dconcept.fr/index.php?option=com_content&task=view&id=469&Itemid=184), mais à 649€, glups...
 

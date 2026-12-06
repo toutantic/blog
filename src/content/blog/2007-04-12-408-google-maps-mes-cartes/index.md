@@ -10,7 +10,7 @@ wpId: 1223
 legacyUrl: "https://blog.toutantic.net/2007-04-12-408-google-maps-mes-cartes/"
 ---
 
-Il y a presque deux ans je vous proposais un petit fichier kmz pour suivre en photo et en 3D notre [voyage au pérou](http://blog.toutantic.net/index.php?2005/09/13/187-bolivie-perou). A l'époque j'avais utilisé un gps, ma connaissance d'html, de ftp... Bref plein trucs techniques qui bien que très simple rendent l'opération totalement inacessible à 90% des internautes.
+Il y a presque deux ans je vous proposais un petit fichier kmz pour suivre en photo et en 3D notre [voyage au pérou](/2005-09-13-187-bolivie-perou/). A l'époque j'avais utilisé un gps, ma connaissance d'html, de ftp... Bref plein trucs techniques qui bien que très simple rendent l'opération totalement inacessible à 90% des internautes.
 
 Et bien en 2 ans ils en ont fait du chemin chez Google. Je viens de réaliser la même chose pour notre récent voyage à la réunion. Cette fois je me suis servi de picasa et de la toute nouvelle fonction "mes cartes" de google map.
 

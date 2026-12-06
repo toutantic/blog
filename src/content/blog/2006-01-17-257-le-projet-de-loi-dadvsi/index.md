@@ -10,7 +10,7 @@ wpId: 1368
 legacyUrl: "https://blog.toutantic.net/2006-01-17-257-le-projet-de-loi-dadvsi/"
 ---
 
-L'[article 11 du traité de l'OMPI](http://blog.toutantic.net/index.php?2006/01/15/255-dadvsi-le-traite-de-l-ompi-de-1997) a donné l'[article 6 de la directive EUCD](http://blog.toutantic.net/index.php?2006/01/16/256-l-eucd-2001) pour aboutir à l'[article 7 du projet de loi DADVSI](http://www.assemblee-nationale.fr/12/projets/pl1206.asp):
+L'[article 11 du traité de l'OMPI](/2006-01-15-255-dadvsi-le-traite-de-l-ompi-de-1997/) a donné l'[article 6 de la directive EUCD](/2006-01-16-256-l-eucd-2001/) pour aboutir à l'[article 7 du projet de loi DADVSI](http://www.assemblee-nationale.fr/12/projets/pl1206.asp):
 
 > Article 7 « Art. L. 331-5.- Les **mesures techniques efficaces** destinées à empêcher ou limiter les utilisations non autorisées par le titulaire d'un droit d'auteur ou d'un droit voisin du droit d'auteur, d'une œuvre, d'une interprétation, d'un phonogramme, d'un vidéogramme ou d'un programme, sont protégées dans les conditions prévues au présent titre. **Ces dispositions ne sont pas applicables aux logiciels** ;
 

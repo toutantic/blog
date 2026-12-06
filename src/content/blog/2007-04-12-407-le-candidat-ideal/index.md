@@ -10,7 +10,7 @@ wpId: 1222
 legacyUrl: "https://blog.toutantic.net/2007-04-12-407-le-candidat-ideal/"
 ---
 
-Vous vous souvenez de [sarkolène](http://blog.toutantic.net/index.php?2007/01/12/387-attention-image-pouvant-choquer) et bien il semble que ça a inspiré canal+ et les guignols.
+Vous vous souvenez de [sarkolène](/2007-01-12-387-attention-image-pouvant-choquer/) et bien il semble que ça a inspiré canal+ et les guignols.
 
 Nicolas Lavillier est le monstre que j'ai réussi à créer. Enorme !!! ça se passe ici [votezPlus](http://votezplus.canalplus.fr/)
 

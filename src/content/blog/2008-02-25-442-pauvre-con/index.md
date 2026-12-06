@@ -12,7 +12,7 @@ legacyUrl: "https://blog.toutantic.net/2008-02-25-442-pauvre-con/"
 
 S'il continue à se rythme notre cher président aura dans 5 ans de quoi remplir une émission de vidéo gag à lui tout seul.
 
-Après la [vodka avec Poutine](http://blog.toutantic.net/index.php?2007/06/09/418-boire-ou-gouverner), voici un moment chaleureux avec un visiteur du salon de l'agriculture. Et on est en droit de se demander lequel des deux est un pauvre con.
+Après la [vodka avec Poutine](/2007-06-09-418-boire-ou-gouverner/), voici un moment chaleureux avec un visiteur du salon de l'agriculture. Et on est en droit de se demander lequel des deux est un pauvre con.
 
 <iframe width="560" height="315" frameborder="0" allowfullscreen src="https://www.youtube-nocookie.com/embed/vzsaiTQ5mok"></iframe>
 

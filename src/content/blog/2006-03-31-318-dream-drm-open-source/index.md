@@ -16,4 +16,4 @@ Le concept est très bien expliqué dans [cette vidéo expliquant les principes 
 
 ![merdeInside](./merdeInside.png)Pour être complet sur les initiatives dont l'objectif est l'intéropérabilité des DRMs il ne faut pas oublier [Coral](http://www.coral-interop.org), le [consortium qui regroupe tout le monde sauf Apple et Microsoft](http://www.casualtek.com/2006/03/01/deux-initiatives-en-faveur-de-linteroperabilite-des-drm/)...
 
-Et pour finir, n'oubliez pas que tous ces systèmes, bien qu'ils prétendent régler les problèmes que posent les DRM, contiennent tous de la "[MERDE inside©](http://blog.toutantic.net/index.php?2006/03/31/317-drm-merde)"
+Et pour finir, n'oubliez pas que tous ces systèmes, bien qu'ils prétendent régler les problèmes que posent les DRM, contiennent tous de la "[MERDE inside©](/2006-03-31-317-drm-merde/)"

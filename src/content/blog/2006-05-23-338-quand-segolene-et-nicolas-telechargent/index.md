@@ -13,7 +13,7 @@ legacyUrl: "https://blog.toutantic.net/2006-05-23-338-quand-segolene-et-nicolas-
 Sur son site désir d'avenir Ségolène Royal vient de publier quelques principes concernant dadvsi:  
 [Téléchargement : comment concilier la rémunération des créateurs et la liberté des internautes ?](http://www.desirsdavenir.org/index.php?da=9&proposition=66)
 
-Mais souvenez-vous -c'est dans notre mémoire collective- en [janvier dernier](http://blog.toutantic.net/index.php?2006/01/17/258-le-retour-des-blogueurs-au-ministere) Nicolas Sarkozy faisait de même:  
+Mais souvenez-vous -c'est dans notre mémoire collective- en [janvier dernier](/2006-01-17-258-le-retour-des-blogueurs-au-ministere/) Nicolas Sarkozy faisait de même:  
 [Concilier les droits des artistes et des industries culturelles, le développement de l'internet et les droits des usagers.](http://www.u-m-p.org/site/actualite.php?IdActualite=962&ActualiteType=Communiqu%E9)
 
 L'occasion de comparer les prises de position de ces deux candidats à la candidature comme on dit...

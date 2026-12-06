@@ -10,7 +10,7 @@ wpId: 1102
 legacyUrl: "https://blog.toutantic.net/2006-01-23-262-sic-transit-gloria-mundi/"
 ---
 
-[Sic Transit](http://gloriamundi.blogspirit.com/about.html) me pose 2 questions suite à ce billet [Peut-on aborder la culture d'un point de vue strictement économique?](http://blog.toutantic.net/index.php?2005/02/06/108-peut-on-aborder-la-culture-dun-point-de-vue-strictement-economique) publié il y a prêt d'un an... Ces questions intéressons tout le monde j'y répond donc ici plutôt que dans les commentaires.
+[Sic Transit](http://gloriamundi.blogspirit.com/about.html) me pose 2 questions suite à ce billet [Peut-on aborder la culture d'un point de vue strictement économique?](/2005-02-06-108-peut-on-aborder-la-culture-dun-point-de-vue-strictement-economique/) publié il y a prêt d'un an... Ces questions intéressons tout le monde j'y répond donc ici plutôt que dans les commentaires.
 
 > 1) pensez-vous que cette axiomatique utilisée ici par Olivier Bomsel puisse être considérée comme l'expression d'une pensée générale des défenseurs des DRMs ?
 
@@ -24,7 +24,7 @@ Je distingue trois types de défenseurs des DRM:
 
 \- L'écononain dont on vient de parler qui est capable de convaincre les financiers mais certainement pas le grand public.
 
-\- Les "Jean Jacques Goldman" ils s'y connaissent peut-être en musique mais ne capte rien à l'économie et au numérique. Le plus souvent ils le démontrent en sortant [l'exemple du boulanger](http://blog.toutantic.net/index.php?2006/01/08/250-l-exemple-du-boulanger). Pour eux le problème est simple: des gens ne payent pas pour la musique qu'il écoute et ça va tuer la création, il faut [mettre des radars sur internet comme sur les routes](http://www.loiclemeur.com/france/2006/01/165_bloic_est_m.html#comment-12926640) pour régler le problème. C'est malheureusement une position largement répandue. Il y a un gros travail d'information à faire.
+\- Les "Jean Jacques Goldman" ils s'y connaissent peut-être en musique mais ne capte rien à l'économie et au numérique. Le plus souvent ils le démontrent en sortant [l'exemple du boulanger](/2006-01-08-250-l-exemple-du-boulanger/). Pour eux le problème est simple: des gens ne payent pas pour la musique qu'il écoute et ça va tuer la création, il faut [mettre des radars sur internet comme sur les routes](http://www.loiclemeur.com/france/2006/01/165_bloic_est_m.html#comment-12926640) pour régler le problème. C'est malheureusement une position largement répandue. Il y a un gros travail d'information à faire.
 
 \- Les info-capitalistes, ce sont les plus dangereux. Ils savent bien que la théorie de l'écononain est bidon. Mais ils savent aussi que s'ils arrivent à mettre en place ce que décrit l'écononain: rendre exclusif des biens informationnels c'est banco! Il n'y a rien de plus rentable que de vendre en masse un truc qui ne coûte rien à dupliquer. (D'ailleurs il existe un exemple célèbre, ça commence par un M...) Les info-capitalistes sont prêt à tout pour réussir: prétendre qu'ils font ça pour défendre les artistes, corrompre les politiques, faire signer des traités internationaux délirants...
 

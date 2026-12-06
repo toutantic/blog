@@ -10,7 +10,7 @@ wpId: 1204
 legacyUrl: "https://blog.toutantic.net/2007-01-10-386-observatoire-presidentiellefr/"
 ---
 
-Pour une approche un peu plus rigoureuse que ma [bataille du net](http://blog.toutantic.net/index.php?2007/01/09/384-2007-la-bataille-du-net) allez faire un tour sur l'[observatoire-presidentielle.fr](http://www.observatoire-presidentielle.fr).
+Pour une approche un peu plus rigoureuse que ma [bataille du net](/2007-01-09-384-2007-la-bataille-du-net/) allez faire un tour sur l'[observatoire-presidentielle.fr](http://www.observatoire-presidentielle.fr).
 
 Vous y découvrirez la [blogopole](http://www.observatoire-presidentielle.fr/?pageid=3):
 

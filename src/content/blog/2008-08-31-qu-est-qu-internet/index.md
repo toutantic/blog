@@ -10,7 +10,7 @@ wpId: 1268
 legacyUrl: "https://blog.toutantic.net/2008-08-31-qu-est-qu-internet/"
 ---
 
-C'est un peu le [marronnier de ce blog](/index.php?post/2005/02/07/110-linternet-definition), mais que voulez-vous je viens de tomber sur cette présentation de Serge Soudoplatoff:
+C'est un peu le [marronnier de ce blog](/2005-02-07-110-linternet-definition/), mais que voulez-vous je viens de tomber sur cette présentation de Serge Soudoplatoff:
 
 [Comment internet change nos organisations](http://www.clipevents.tv/cedap-serge-soudoplatoff/)
 

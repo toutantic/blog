@@ -48,7 +48,7 @@ Comme d'habitude avec Sarkozy c'est le grand écart entre ce qu'il dit (intérop
 
 \[[6](#rev-pnote-424-6)\] Et oui financer l'expérimentation de nouveaux modèles économiques pour trouver le bon moyen de financer les créateurs... C'est si simple, pourquoi ne pas en avoir parler plus tôt??
 
-\[[7](#rev-pnote-424-7)\] C'est tout le problème de la gestion du passage à l'ère numérique en France, au lieu d'être visionnaires, nos hommes politique ont toujours un train de retard, dans ce cas [au moins 3 ans](http://blog.toutantic.net/index.php?2004/10/26/28-freenews-video-on-demand-cest-pas-gagne)
+\[[7](#rev-pnote-424-7)\] C'est tout le problème de la gestion du passage à l'ère numérique en France, au lieu d'être visionnaires, nos hommes politique ont toujours un train de retard, dans ce cas [au moins 3 ans](/2004-10-26-28-freenews-video-on-demand-cest-pas-gagne/)
 
 \[[8](#rev-pnote-424-8)\] Le gros mot est laché, mais sait-il au moins ce qu'il veut dire?
 

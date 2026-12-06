@@ -30,4 +30,4 @@ Si vous faites un lien vers le site du ministère n'oubliez de mettre [une capot
 
 #### Notes
 
-\[[1](#rev-pnote-274-1)\] Et le ministère de la culture n'est pas à son coup d'essai dans le [gaspillage](http://blog.toutantic.net/index.php?2005/12/22/228-dadvsi-a-quoi-servent-nos-impots) [blanchiment](http://www.rtl.fr/info/article.asp?dicid=161359) de l'argent public
+\[[1](#rev-pnote-274-1)\] Et le ministère de la culture n'est pas à son coup d'essai dans le [gaspillage](/2005-12-22-228-dadvsi-a-quoi-servent-nos-impots/) [blanchiment](http://www.rtl.fr/info/article.asp?dicid=161359) de l'argent public

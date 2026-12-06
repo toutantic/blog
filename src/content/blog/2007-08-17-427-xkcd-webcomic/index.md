@@ -14,6 +14,6 @@ Ma découverte du jour: [xkcd](http://www.xkcd.com)
 
 Ce comic blog devrait plaire au geek qui sommeil en chacun de nous.
 
-Le dessin ci-dessous m'a fait [penser à ça](http://blog.toutantic.net/index.php?2005/09/13/187-bolivie-perou) ;)
+Le dessin ci-dessous m'a fait [penser à ça](/2005-09-13-187-bolivie-perou/) ;)
 
 ![](http://imgs.xkcd.com/comics/bored_with_the_internet.jpg)

@@ -10,7 +10,7 @@ wpId: 1225
 legacyUrl: "https://blog.toutantic.net/2007-04-13-410-rocard-20/"
 ---
 
-Je me plaignais il y a un mois du [manque d'imaginaire de nos hommes politique](http://blog.toutantic.net/index.php?2007/03/15/403-pour-un-nouvel-imaginaire-politique), complétement à côté de la plaque question impact des bouleversements technologiques sur nos sociétés.
+Je me plaignais il y a un mois du [manque d'imaginaire de nos hommes politique](/2007-03-15-403-pour-un-nouvel-imaginaire-politique/), complétement à côté de la plaque question impact des bouleversements technologiques sur nos sociétés.
 
 Voilà que Michel Rocard et les personnes qui ont participé à la rédaction de [Republique 2.0: Vers une société de la connaissance ouverte](http://www.desirsdavenir.org/index.php?c=sinformer_actualites&actu=1462) me font mentir.
 

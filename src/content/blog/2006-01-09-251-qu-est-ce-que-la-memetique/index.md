@@ -14,6 +14,6 @@ legacyUrl: "https://blog.toutantic.net/2006-01-09-251-qu-est-ce-que-la-memetique
 
 La mémétique est la science des mèmes... Pour en savoir plus lisez ce billet d'introduction à la mémétique sur le blog des automates intelligents: [Comment les systèmes pondent](http://automatesintelligent.blog.lemonde.fr/automatesintelligent/2006/01/comment_les_sys.html). Ce billet m'a donné envie de lire l'ouvrage du même nom.
 
-Tien [un mème rigolo...](http://blog.toutantic.net/index.php?2006/01/09/252-la-meilleure-blague-blonde)
+Tien [un mème rigolo...](/2006-01-09-252-la-meilleure-blague-blonde/)
 
 [source de l'image](http://www.cs.princeton.edu/gfx/proj/sugcon/models/)

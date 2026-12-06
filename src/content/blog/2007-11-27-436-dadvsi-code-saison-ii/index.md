@@ -10,7 +10,7 @@ wpId: 1384
 legacyUrl: "https://blog.toutantic.net/2007-11-27-436-dadvsi-code-saison-ii/"
 ---
 
-Et oui, ça faisait longtemps, [récemment notre président favori demandait à un vendeur de CD et de disque dur un rapport sur la lutte contre le téléchargement illicite](http://blog.toutantic.net/index.php?2007/09/06/428-tout-arrive).
+Et oui, ça faisait longtemps, [récemment notre président favori demandait à un vendeur de CD et de disque dur un rapport sur la lutte contre le téléchargement illicite](/2007-09-06-428-tout-arrive/).
 
 Que faut-il en retenir?
 

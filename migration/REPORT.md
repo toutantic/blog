@@ -148,3 +148,35 @@ Word counts: `compare-words.mjs` finds **0 of 10 outside ±5%** (the naive count
 
 ## How to look at it
 `astro preview` is running bound to 127.0.0.1:4321 on the server. From your machine: `ssh -L 4321:127.0.0.1:4321 vps704763`, then open http://localhost:4321/. Posts to check: the 10 slugs in the table, e.g. `/2004-10-18-20-revue-de-blog/`, `/2006-03-31-317-drm-merde/`, `/2006-07-05-346-dancing-around-the-world/`, `/2004-11-20-52-comment-alerter-les-utilisateurs-dinternet-explorer/`.
+
+---
+
+# Phase 3 (full run) and Phase 4: content cleanup (2026-12-06)
+
+Sample approved by the human; decisions applied: dates = Paris local time, wiki links converted, third-party script removed.
+Run: `migration/scripts/convert.sh` (all 454 posts) then `migration/scripts/cleanup.mjs`. Both are idempotent (cleanup re-run: 0 changes).
+
+## Results
+| Check | Result |
+|---|---|
+| Posts converted | 454 / 454, schema errors 0 |
+| `astro build` | 598 pages, 0 errors |
+| Images copied beside posts / broken refs removed | 77 resolved (+ thumbnails folded into originals) / 37 removed (`migration/broken-images.txt`) |
+| Descriptions | 32 from excerpt, **422 generated** from the first paragraph (≤160 chars) |
+| Word count within ±5% of WP | 434 of 454; the 20 outliers are all Dotclear wiki-syntax posts whose raw URLs no longer count as words (checked, no text lost) |
+| Internal links rewritten | 57 (`migration/link-rewrites.tsv`), 0 unresolved (`link-unresolved.tsv`) |
+| Broken internal links in `dist/` | 0, except the header link `/search/` (page comes in Phase 6) |
+
+## Rules applied (all scripted)
+1. `wpautop` port before conversion (28 posts without `<p>`).
+2. Flash `<object>`/`<embed>`: 9 YouTube + 3 Dailymotion → iframe (nocookie); 5 others → visible link "[Contenu Flash externe, plus disponible]" (`private/export-autop-embeds.tsv`; posts: vpod.tv, Google Video, Picasa slideshow, TravelPod, CollegeHumor).
+3. Dotclear wiki: `[label|url]` → link (97 links in 20 posts, one `ttp://` typo fixed), `%%%` → line break (9 posts).
+4. `<script>`: 2 tags removed from one post (observatoire-presidentielle.fr widget), logged.
+5. Internal links: Dotclear `index.php?YYYY/MM/DD/N-slug`, `?post/…`, `?p=ID`, absolute `blog.toutantic.net/slug/` → `/slug/`. Matches are anchored so external URLs (e.g. `bucheron.net/.../index.php?2004/…`) are never touched.
+6. Pseudo-tags in prose (`<login>`, `<body>`, `<em:maxVersion>`) escaped so the browser does not swallow them. Markdown link targets and autolinks are left alone.
+7. Code blocks get a language (`html` or `text`), one empty block removed.
+8. Not changed: wording, French non-breaking spaces, smart quotes.
+
+## Still open
+- Link-only references to images that were never on disk stay removed (decision 3 in Phase 0).
+- No Gutenberg comments, no shortcodes, no unknown shortcodes: nothing to list.

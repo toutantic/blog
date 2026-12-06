@@ -20,6 +20,6 @@ La une de TIME magazine en **2006**:
 
 > Yes, you. You control the Information Age. Welcome to your world.
 
-La conclusion de [mon article sur le Web 2.0](http://blog.toutantic.net/index.php?2005/09/25/194-web-20-2eme-partie) en **2005**:
+La conclusion de [mon article sur le Web 2.0](/2005-09-25-194-web-20-2eme-partie/) en **2005**:
 
 > Nous somme le Web 2.0: c'est notre Internet.

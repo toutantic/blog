@@ -10,7 +10,7 @@ wpId: 1098
 legacyUrl: "https://blog.toutantic.net/2006-01-16-256-l-eucd-2001/"
 ---
 
-[L'article 11 du traité de l'OMPI](http://blog.toutantic.net/index.php?2006/01/15/255-dadvsi-le-traite-de-l-ompi-de-1997) a donné l'article 6 dans [la directive européenne](http://europa.eu.int/eur-lex/lex/LexUriServ/LexUriServ.do?uri=CELEX:32001L0029:FR:HTML). Si vous y tenez vraiment à lire cet article je l'ais copié à la fin de ce billet.
+[L'article 11 du traité de l'OMPI](/2006-01-15-255-dadvsi-le-traite-de-l-ompi-de-1997/) a donné l'article 6 dans [la directive européenne](http://europa.eu.int/eur-lex/lex/LexUriServ/LexUriServ.do?uri=CELEX:32001L0029:FR:HTML). Si vous y tenez vraiment à lire cet article je l'ais copié à la fin de ce billet.
 
 Le traité de l'OMPI était trop vague le texte de la commission a donc remplacé **"mesures techniques efficaces"** par le paragraphe 3 qui quand on le décode donne **"une mesure efficace est une mesure qui atteint son objectif"**. Orwell l'avait imaginé, la commission européenne l'a fait, vive la Novlangue. Et il semblerait qu'il n'y a pas que moi qui ais du mal avec ce texte:
 

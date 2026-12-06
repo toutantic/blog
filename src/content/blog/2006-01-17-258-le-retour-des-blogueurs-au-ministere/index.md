@@ -10,7 +10,7 @@ wpId: 1099
 legacyUrl: "https://blog.toutantic.net/2006-01-17-258-le-retour-des-blogueurs-au-ministere/"
 ---
 
-[Après le ministère de la culture](http://blog.toutantic.net/index.php?2006/01/07/248-dadvsi-les-blogueurs-au-ministere-de-la-culture) c'est au tour du président de l'UMP de consulter la société civile à propos du projet de loi DADVSI. Je regrettais que Tariq Krim n'ait pas été invité au déjeuné du ministère de la culture, il était présent à cette réunion. A cette occasion il nous a concocté 3 billets très intéressants:
+[Après le ministère de la culture](/2006-01-07-248-dadvsi-les-blogueurs-au-ministere-de-la-culture/) c'est au tour du président de l'UMP de consulter la société civile à propos du projet de loi DADVSI. Je regrettais que Tariq Krim n'ait pas été invité au déjeuné du ministère de la culture, il était présent à cette réunion. A cette occasion il nous a concocté 3 billets très intéressants:
 
 - \-[Mon histoire de la musique en ligne](http://tariqkrim.blog.lemonde.fr/tariqkrim/2006/01/mon_histoire_de.html)
 - \-[Une troisième voie pour la musique en ligne](http://tariqkrim.blog.lemonde.fr/tariqkrim/2006/01/une_troisime_vo.html)

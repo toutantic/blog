@@ -10,7 +10,7 @@ wpId: 1272
 legacyUrl: "https://blog.toutantic.net/2009-01-27-le-pouvoir-de-dire-non/"
 ---
 
-Après [Boire ou gouverner](/index.php?post/2007/06/09/418-boire-ou-gouverner) et [casse toi pauvre con](/index.php?post/2008/02/25/442-pauvre-con) voici le pouvoir de dire non, Ah oui!
+Après [Boire ou gouverner](/2007-06-09-418-boire-ou-gouverner/) et [casse toi pauvre con](/2008-02-25-442-pauvre-con/) voici le pouvoir de dire non, Ah oui!
 
 <iframe width="560" height="315" frameborder="0" allowfullscreen src="https://www.dailymotion.com/embed/video/k1gdzmo3DUBQYBRBel"></iframe>
 

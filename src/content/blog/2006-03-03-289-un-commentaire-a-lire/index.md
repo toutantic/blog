@@ -10,7 +10,7 @@ wpId: 1127
 legacyUrl: "https://blog.toutantic.net/2006-03-03-289-un-commentaire-a-lire/"
 ---
 
-Je fais remonter dans ce billet [le commentaire laissé par Pierre Sirinelli sur mon billet "lestelechargements suite et fin"](http://blog.toutantic.net/index.php?2006/02/26/284-lestelechargements-suite-et-fin#c730). Il estime que certaines de mes affirmations à son sujet sont fausses. Je pense qu'il est important que les personnes ayant lu ce billet, lisent son commentaire pour avoir les deux points de vue.
+Je fais remonter dans ce billet [le commentaire laissé par Pierre Sirinelli sur mon billet "lestelechargements suite et fin"](/2006-02-26-284-lestelechargements-suite-et-fin/#c730). Il estime que certaines de mes affirmations à son sujet sont fausses. Je pense qu'il est important que les personnes ayant lu ce billet, lisent son commentaire pour avoir les deux points de vue.
 
 Le rapport dont il est question est disponible sur [la page du cspla](http://www.culture.gouv.fr/culture/cspla/conseil.htm) c'est [le Rapport de la commission spécialisée du CSPLA portant sur la distribution des œuvres en ligne](http://www.culture.gouv.fr/culture/cspla/csplarapportfev06t.pdf)
 
@@ -30,7 +30,7 @@ Update: [le compte rendu de la table ronde est disponible sur le site fondapol](
 
 Tout d'abord merci d'avoir pris le temps d'apporter des précisions à mon évocation de votre intervention à la fondation pour l'innovation politique et de vos efforts pour aider à l'élaboration de l'Internet de demain.
 
-Comme vous l'écrivez, le mieux est que les personnes qui souhaite se faire une opinion lisent le rapport. Je pense même que c'est une lecture impérative dans le débat DADVSI car son contenu est d'une grande qualité comme [je l'ai déjà indiqué](http://blog.toutantic.net/index.php?2005/11/15/214-le-rapport-sirinelli). Mais malheureusement je trouve (et s'est bien entendu un jugement subjectif qui n'engage que moi) que les conclusions du rapport, tout comme la présentation que vous en avez faites, sont orientés pour convenir aux souhaits de l'industrie du disque.
+Comme vous l'écrivez, le mieux est que les personnes qui souhaite se faire une opinion lisent le rapport. Je pense même que c'est une lecture impérative dans le débat DADVSI car son contenu est d'une grande qualité comme [je l'ai déjà indiqué](/2005-11-15-214-le-rapport-sirinelli/). Mais malheureusement je trouve (et s'est bien entendu un jugement subjectif qui n'engage que moi) que les conclusions du rapport, tout comme la présentation que vous en avez faites, sont orientés pour convenir aux souhaits de l'industrie du disque.
 
 Et l'une de vos phrase me laisse perplexe:
 
@@ -38,4 +38,4 @@ Et l'une de vos phrase me laisse perplexe:
 
 Comment après avoir présidé une commission qui a rédigé un rapport qui contient 59 fois le mot DRM dans 83 pages pouvez-vous ne rien pensez de particulier des DRMs? Au risque de lasser mes lecteurs, je le répète encore: les DRMs sont le coeur du débat. Ne pas avoir d'opinion sur les DRMs, c'est ne pas avoir d'opinion sur le projet de loi DADVSI. On ne peut pas prôner l'intéropérabilité et ne rien penser des DRMs, les deux sont incompatibles. L'un des objectifs des DRMs étant justement la non interopérabilité (empêcher qu'un fichier protégé puisse être lu sur un terminal non autorisé) Le contrôle des usages privés à distance ce n'est pas de la sorcellerie, la technologie le permet, ça s'appel les DRMs. Je ne pense pas que ce soit le rôle de l'état que de protéger une technologie encore moins si elle est de ce type.
 
-Un des amendements du projet de loi dadvsi prévoit un rapport au Parlement dans l'année qui suit la promulgation de la loi pour apprécier si l'équilibre proposé est satisfaisant. Il se trouve que l'Australie a fait exactement la même chose que nous il y a plus d'un an. Leurs parlementaires viennent de rendre le rapport équivalent à celui qui devra être rendu en france. [Ce rapport ne parle que de DRM et les conclusions sont sans appel](http://blog.toutantic.net/index.php?2006/03/02/288-drm-comment-ca-se-passe-ailleurs-dans-le-monde). Pourquoi faire les mêmes erreurs? Profitons de leur expérience pour en tirer des leçons.
+Un des amendements du projet de loi dadvsi prévoit un rapport au Parlement dans l'année qui suit la promulgation de la loi pour apprécier si l'équilibre proposé est satisfaisant. Il se trouve que l'Australie a fait exactement la même chose que nous il y a plus d'un an. Leurs parlementaires viennent de rendre le rapport équivalent à celui qui devra être rendu en france. [Ce rapport ne parle que de DRM et les conclusions sont sans appel](/2006-03-02-288-drm-comment-ca-se-passe-ailleurs-dans-le-monde/). Pourquoi faire les mêmes erreurs? Profitons de leur expérience pour en tirer des leçons.

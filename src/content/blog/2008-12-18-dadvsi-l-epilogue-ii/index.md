@@ -10,7 +10,7 @@ wpId: 1270
 legacyUrl: "https://blog.toutantic.net/2008-12-18-dadvsi-l-epilogue-ii/"
 ---
 
-[L'ineptie de la loi DADVSI](/index.php?post/2008/07/28/DADVSI-l-epilogue) est de nouveau démontrée.
+[L'ineptie de la loi DADVSI](/2008-07-28-dadvsi-l-epilogue/) est de nouveau démontrée.
 
 [L'Autorité de Régulation des Mesures Techniques (ARMT) créée par la loi DADVSI vient de rendre son rapport annuel](http://www.numerama.com/magazine/11577-L-ARMT-constate-son-inutilite-avant-de-devenir-l-HADOPI.html)... 99 pages pour dire qu'ils n'ont rien fait:
 

@@ -16,7 +16,7 @@ Comme beaucoup d'autres, j'avais pris la peine d'écrire aux sénateurs en insis
 
 L'article 7 est profondément remanié, le 12 légèrement modifié en pire!
 
-La garantie de l'intéropérabilté qui avait été [obtenue à l'arraché](http://blog.toutantic.net/index.php?2006/03/17/300-avant-dernier-coup-de-theatre) n'est plus dans la loi. Elle pourra être réclamé auprès d'un nouvel organisme (encore un): l'autorité de régulation des mesures techniques de protection!!!
+La garantie de l'intéropérabilté qui avait été [obtenue à l'arraché](/2006-03-17-300-avant-dernier-coup-de-theatre/) n'est plus dans la loi. Elle pourra être réclamé auprès d'un nouvel organisme (encore un): l'autorité de régulation des mesures techniques de protection!!!
 
 C'est ridicule d'autant que l'on trouve ceci dans l'amendement:
 

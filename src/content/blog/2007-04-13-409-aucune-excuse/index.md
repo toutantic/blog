@@ -10,7 +10,7 @@ wpId: 1224
 legacyUrl: "https://blog.toutantic.net/2007-04-13-409-aucune-excuse/"
 ---
 
-Rocard m'épate, il a été [fantastique sur les brevets logiciels](http://blog.toutantic.net/index.php?2005/02/03/101-rocard-superman), je viens de finir son [rapport Republique 2.0](http://citron-vert.info/spip.php?article875) qui me reconcilie avec les hommes politiques. Et je suis à 100% d'accord avec son [papier d'aujourd'hui dans le monde](http://www.lemonde.fr/web/article/0,1-0@2-823448,36-895551,0.html):
+Rocard m'épate, il a été [fantastique sur les brevets logiciels](/2005-02-03-101-rocard-superman/), je viens de finir son [rapport Republique 2.0](http://citron-vert.info/spip.php?article875) qui me reconcilie avec les hommes politiques. Et je suis à 100% d'accord avec son [papier d'aujourd'hui dans le monde](http://www.lemonde.fr/web/article/0,1-0@2-823448,36-895551,0.html):
 
 > Si Nicolas Sarkozy est élu dans quelques semaines, nous n'aurons aucune excuse. L'UMP gagnera les élections législatives qui suivront; et pendant cinq ans, la France va souffrir.
 

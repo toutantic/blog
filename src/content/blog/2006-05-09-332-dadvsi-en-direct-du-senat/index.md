@@ -10,7 +10,7 @@ wpId: 1380
 legacyUrl: "https://blog.toutantic.net/2006-05-09-332-dadvsi-en-direct-du-senat/"
 ---
 
-Après [DADVSI en direct de l'assemblée nationale](http://blog.toutantic.net/index.php?2005/12/21/227-dadvsi-en-direct=) voici DADVSI en [direct du sénat](http://senat.fr/video_derouleur.html).
+Après [DADVSI en direct de l'assemblée nationale](/2005-12-21-227-dadvsi-en-direct/) voici DADVSI en [direct du sénat](http://senat.fr/video_derouleur.html).
 
 Un seul commentaire à faire: pitié!! STOOOPPPPP
 
@@ -34,4 +34,4 @@ Mention spéciale pour Mr Charasse qui s'est encore illustré:
 
 > "Le dernier alinéa de l'article 7 qui doit venir d'un jeune qui a transmis ça sur internet"
 
-Je suis sûr que les membres d'eucd.info vont apprécier. Tien cet [amendement n° 73](http://blog.toutantic.net/index.php?2006/05/03/329-plus-fort-que-rddv-charasse) ça doit venir d'un de ces vieux con du sénat.
+Je suis sûr que les membres d'eucd.info vont apprécier. Tien cet [amendement n° 73](/2006-05-03-329-plus-fort-que-rddv-charasse/) ça doit venir d'un de ces vieux con du sénat.

@@ -18,7 +18,7 @@ legacyUrl: "https://blog.toutantic.net/2006-04-14-324-le-web-est-une-memoire/"
 
 > "L'application par la France de la directive européenne sur le droit d'auteur aboutira à du piratage parrainé par l'Etat"
 
-[La porte-parole de la firme de Steve Jobs en 2006](http://blog.toutantic.net/index.php?2006/03/22/307-apple-reagit-au-projet-de-loi-dadvsi)
+[La porte-parole de la firme de Steve Jobs en 2006](/2006-03-22-307-apple-reagit-au-projet-de-loi-dadvsi/)
 
 Rappelons que l'article 7 du projet de loi DADVSI (qui est l'application par la France de la directive européenne sur le droit d'auteur) oblige les fournisseurs de DRM à publier les informations techniques permettant l'interopérabilité pour des usages légaux. Ou, dit autrement, l'article 7 garantit le droit de manipuler sur tout appareils la musique acheté légalement...
 

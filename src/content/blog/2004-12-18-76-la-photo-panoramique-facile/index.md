@@ -16,9 +16,7 @@ Ce matin, j'ai pris 5 photos depuis mon balcon sans faire particulièrement atte
 
 J'ai tout mis dans le logiciel [autostich](http://www.autostitch.net/), aucun paramétrage, un click sur start... Mes 512Mo de mémoires m'ont pas été de trop, le processeur a du fumer pendant 10 bonnes minutes mais le résultat est quasiment parfait.
 
-```
 
-```
 
 Je sens que je vais en faire des panoramas...  
 En cliquant [ici vous aurez droit à des exemples bien plus impressionnant](http://www.cs.ubc.ca/~mbrown/panorama/panorama.html)

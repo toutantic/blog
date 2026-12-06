@@ -15,9 +15,9 @@ Au moment de mettre à jour votre Firefox vers la version 1.0 un certains nombre
 Si vous n'avez pas encore fait la mise à jour vous pouvez faire une action préventive. Allez dans le répertoire contenant votre profile mozilla \[[1](#pnote-40-1)\]
 
 Dans les répertoires bizarres \[[2](#pnote-40-2)\] ouvrez tous les fichiers install.rdf et remplacez la ligne  
-<em:maxVersion>x.x</em:maxVersion>  
+&lt;em:maxVersion&gt;x.x&lt;/em:maxVersion&gt;  
 par  
-<em:maxVersion>1.0+</em:maxVersion>
+&lt;em:maxVersion&gt;1.0+&lt;/em:maxVersion&gt;
 
 #### Notes
 

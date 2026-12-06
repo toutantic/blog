@@ -12,7 +12,7 @@ legacyUrl: "https://blog.toutantic.net/2006-05-08-331-la-neutralite-de-l-interne
 
 Pendant que l'on se bat en France pour faire inscrire le mot **intéropérabilité** dans la loi, les activistes américain se battent pour un autre terme barbare: **la neutralité du net**.
 
-J'en parlais déjà en novembre dernier alors que [Vinton Cerf prenait position dans le débat](http://blog.toutantic.net/index.php?2005/11/15/213-la-neutralite-des-reseaux). Une fois de plus il s'agit d'une question qui déborde largement des cadres nationaux.
+J'en parlais déjà en novembre dernier alors que [Vinton Cerf prenait position dans le débat](/2005-11-15-213-la-neutralite-des-reseaux/). Une fois de plus il s'agit d'une question qui déborde largement des cadres nationaux.
 
 **De quoi s'agit?**  
 Les opérateurs télécoms souhaitent créer un Internet à 2 vitesses où:

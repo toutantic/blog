@@ -19,6 +19,6 @@ Aucun problème effectivement, enfin, à condition de connaître la différence 
 > hache thé thé pé deux point slash slash 192 point 168 point 1 point 1 slash Ah dé s l OK point c g i point d'interrogation pé pé pé username (avec le U et le N en majuscule) égale votre login et commercial pé pé pé p a s s w o r d (avec le P en majuscule) égale votre mot de passe entré
 
 Pour ceux dont c'est le métier voici la traduction  
-http://192.168.1.1/adslok.cgi?pppUserName=<login>&pppPassword=<password>
+http://192.168.1.1/adslok.cgi?pppUserName=&lt;login&gt;&pppPassword=&lt;password&gt;
 
 C'est un peu comme si Renault demandait à tous les gauchers de démarrer leur voiture neuve la première fois en connectant à la main deux fils sous le capot.

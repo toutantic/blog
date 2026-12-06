@@ -10,7 +10,7 @@ wpId: 1274
 legacyUrl: "https://blog.toutantic.net/2009-04-03-hadopi-le-plus-grave/"
 ---
 
-Comme le [sénateur UMP Alain Lambert à l'époque de DADVSI](/index.php?post/2006/05/11/334-merci-mr-alain-lambert), un seul élu de la majorité a le courage de ne pas suivre les ordres, [Lionel Tardy précise sur son blog](http://tardy.hautetfort.com/archive/2009/04/02/fin-du-debat-sur-la-loi-internet-et-creation.html) que ses collègues n'auront pas besoin d'assumer devant leurs électeurs puisque
+Comme le [sénateur UMP Alain Lambert à l'époque de DADVSI](/2006-05-11-334-merci-mr-alain-lambert/), un seul élu de la majorité a le courage de ne pas suivre les ordres, [Lionel Tardy précise sur son blog](http://tardy.hautetfort.com/archive/2009/04/02/fin-du-debat-sur-la-loi-internet-et-creation.html) que ses collègues n'auront pas besoin d'assumer devant leurs électeurs puisque
 
 > "Il n'y aura pas, contrairement à ce qui se fait d'habitude, de vote solennel, comme celà se fait sur chaque texte, le mardi après les questions au gouvernement. Le vote solennel permet pourtant a chaque député, même s'il n'a pas suivi les débats, de pouvoir affirmer sa position par un vote nominatif, qui permet aux électeurs de connaitre sa position. Certains de mes collègues non présents souhaitaient s'abstenir lors de ce vote solennel."
 

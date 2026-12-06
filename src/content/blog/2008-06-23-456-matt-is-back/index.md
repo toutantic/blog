@@ -11,6 +11,6 @@ wpId: 1267
 legacyUrl: "https://blog.toutantic.net/2008-06-23-456-matt-is-back/"
 ---
 
-Vous vous souvenez de [Matt](https://blog.toutantic.net/?p=1170)? Il est de retour, cette vidéo est fabuleuse. Dire que j'ai loupé le passage à Paris.
+Vous vous souvenez de [Matt](/2006-07-05-346-dancing-around-the-world/)? Il est de retour, cette vidéo est fabuleuse. Dire que j'ai loupé le passage à Paris.
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zlfKdbWwruY" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

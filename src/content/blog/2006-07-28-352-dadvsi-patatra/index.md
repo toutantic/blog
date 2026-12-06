@@ -12,7 +12,7 @@ legacyUrl: "https://blog.toutantic.net/2006-07-28-352-dadvsi-patatra/"
 
 Vous vous souvenez de R2DV qui clamait sur tout les toits que "la prison pour les internautes qui télécharge grâce à moi c'est fini"? Et bien suite à la décision du conseil constitutionnel télécharger un mp3 illégalement reste de la contefaçon et reste donc passible de 3 ans de prison et de 300 000 € d'amende. Tien l'occasion de resortir ce billet:
 
-[Pédophilie ou piratage lequel est le plus grave?](http://blog.toutantic.net/index.php?2005/12/16/224-pedophilie-ou-piratage-lequel-est-le-plus-grave)
+[Pédophilie ou piratage lequel est le plus grave?](/2005-12-16-224-pedophilie-ou-piratage-lequel-est-le-plus-grave/)
 
 Ah et grâce au conseil constitutionnel le contournement de mesure technique de protection à des fins d'intéropérabilité c'est fini. Bref si je transfome d'une manière ou d'une autre un fichier itunes en simple mp3 pour pouvoir le lire sur mon lecteur mp3 sans ête obligé d'acheter un ipod PAF c'est de la contrefaçon... 3 ans prison 300 000 euro d'amende... Pour le reste du désastre DADVSI:
 
