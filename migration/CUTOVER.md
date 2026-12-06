@@ -4,7 +4,7 @@ Do this only after Phase 10 (staging) is signed off. Everything marked **[you]**
 
 ## T-1 day
 - [ ] Staging: `npm run check:urls -- https://blog-staging.<account-subdomain>.workers.dev` has **0 failures**, the 20 posts in `sample-20.txt` compared visually, comments tested end to end (`WALINE_SETUP.md` §4), mobile checked.
-- [ ] **DNS is at OVH.** Decide the option in `DEPLOY.md` (recommended: A, move the zone to Cloudflare). For A, do the zone move **at least several days before** (steps in `DEPLOY.md`), with `blog` still pointing to the old server, and verify mail and the other sites on the domain. Lower the TTL of the `blog.toutantic.net` record to 300 s **at least a day before** the cutover (at OVH or Cloudflare, wherever the zone is then) **[you]**.
+- [ ] **DNS is at OVH; option A is chosen** (move the zone to Cloudflare). Do the 8 steps of `DEPLOY.md` **at least several days before the cutover** (DNSSEC off first, records copied as DNS-only, before/after `dns-inventory.sh` diff, mail tested), with `blog` still pointing to the old server. Lower the TTL of the `blog.toutantic.net` record to 300 s **at least a day before** the cutover (at OVH or Cloudflare, wherever the zone is then) **[you]**.
 - [ ] Have the Turnstile and Akismet keys ready for the production Waline (no email service: notifications are off by decision).
 
 ## Cutover day

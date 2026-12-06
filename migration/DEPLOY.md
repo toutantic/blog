@@ -20,12 +20,30 @@ Prerequisites: a Cloudflare account, Node ≥ 22 and `npm ci` in `site/`, `npx w
 | Work | dashboard + OVH nameservers (see below) | dashboard | code changes, new tests |
 | **Recommendation** | **yes, if you accept moving the domain** (do it days before the cutover, see `CUTOVER.md`) | only if A is refused | last resort |
 
-**Option A, step by step (human, ideally a week before the cutover):**
-1. In OVH, export the DNS zone (Domains → `toutantic.net` → DNS zone → text export) and keep it. Note whether DNSSEC is enabled (disable it at OVH before changing nameservers).
-2. In Cloudflare: Add a site → `toutantic.net` → Free. Let it scan the records, then **compare the result line by line with the OVH export** (MX, TXT/SPF/DKIM/DMARC, A/AAAA/CNAME for every host such as `blogpro`, shop, webmail). The docs pages read do not describe the scan or the email records: do not rely on the scan alone.
-3. Keep `blog.toutantic.net` pointing to the old server for now (DNS only, grey cloud) so the move changes nothing visible.
-4. In OVH, replace the nameservers with the two Cloudflare gives. Wait until the zone shows *Active*; re-test mail and every other site on the domain.
-5. At the cutover, delete the `blog` A/AAAA record and attach the Worker Custom Domain (`CUTOVER.md`). The docs are silent on replacing an A record; they only forbid an existing CNAME.
+**Option A (chosen by the human, 2026-12-06) — what the zone looks like today** (`dns-inventory.sh`, read with `dig` on 2026-12-06; the full zone must come from the OVH export, DNS cannot list names):
+| Name | Type | Value | Note |
+|---|---|---|---|
+| `toutantic.net` | NS | `ns10.ovh.net`, `dns10.ovh.net` | to be replaced by Cloudflare's two nameservers |
+| `toutantic.net` | **DS** (+ DNSKEY) | `40874 8 2 …` | **DNSSEC is ON** |
+| `toutantic.net` | A | `213.186.33.5` | OVH hosting (the apex does not answer HTTPS from here) |
+| `toutantic.net` | MX | `1 mx1.mail.ovh.net`, `5 mx2.mail.ovh.net`, `100 mx3.mail.ovh.net` | **mail is in use: copy exactly** |
+| `toutantic.net` | TXT | `v=spf1 include:mx.ovh.com -all`, `v=spf1 include:_spf.google.com -all`, `1|www.toutantic.net` | two SPF records (invalid per RFC 7208: receivers may return a permanent error). `1|www…` is an OVH marker: keep |
+| `www`, `blog`, `blogpro` | A | `137.74.40.16` (this VPS) | **DNS only, never proxied**: Apache here serves `blog`, `blogpro` and a PrestaShop vhost |
+| `ftp` | CNAME | `toutantic.net.` | |
+| `shop` | — | no DNS record | an Apache vhost `shop.toutantic.net` exists on the VPS but the name does not resolve today |
+No DKIM, DMARC, SRV or CAA records were found among 45 common names, but only the OVH export is authoritative: check it for any name I could not guess.
+
+**Option A, step by step** (human; start about a week before the cutover):
+1. **Export the OVH zone** (Web Cloud → Domains → `toutantic.net` → DNS zone → *Export in text*). Keep it. Run `migration/scripts/dns-inventory.sh toutantic.net <file>` now and keep the file as the "before" snapshot (the repo's copy is in `private/inventory/dns-ovh.txt`).
+2. **Add the site in Cloudflare** (Free plan). Review the scanned records **line by line against the OVH export**: every row of the table above must exist, **all set to "DNS only" (grey cloud)**, including the three `A` records to `137.74.40.16`. The MX targets must be exactly the three OVH ones. Do not "fix" the two SPF records during the move (change only one thing at a time; merging them is a separate, recommended clean-up: `v=spf1 include:mx.ovh.com include:_spf.google.com -all` if both OVH and Google send your mail).
+3. **Disable DNSSEC at OVH** (domain → DNSSEC tab) **before** changing the nameservers, otherwise validating resolvers will treat the domain as broken once the new nameservers do not publish the old keys. Wait until `dig +short DS toutantic.net` returns nothing (allow the DS record's TTL, usually a few hours; do not proceed earlier).
+4. **Change the nameservers at OVH** (domain → DNS servers → *Use custom DNS servers*) to the two Cloudflare names. Wait until Cloudflare shows the zone *Active* and `dig +short NS toutantic.net @1.1.1.1` shows them.
+5. **Verify nothing changed**: re-run `dns-inventory.sh toutantic.net <after-file>` and `diff` it with the "before" file (only the NS/SOA/DS/DNSKEY lines may differ). Send and receive a test mail on every mailbox, load `https://blogpro.toutantic.net/`, `https://blog.toutantic.net/` (still WordPress), and any other site of the domain.
+6. **Re-enable DNSSEC (optional)**: turn it on in Cloudflare (DNS → Settings), then add the DS record Cloudflare displays at OVH. Skip it if you do not want it: the domain works without DNSSEC.
+7. **At the cutover** (`CUTOVER.md` step 5): delete the `blog` A record and attach the Worker Custom Domain. The docs only forbid an existing *CNAME*; for an A record they are silent, so delete it first if the dashboard refuses. Keep `www`, `blogpro` and the mail records untouched.
+8. Lower the TTL of the `blog` record to 300 s at least a day before step 7.
+
+Risks to remember: (a) mail breaks if an MX/TXT record is missing or if DNSSEC is left on during the nameserver change; (b) a proxied (orange cloud) record in front of `blogpro` or the VPS would change how those sites behave: keep them grey; (c) Cloudflare's first-year behaviour for apex `A 213.186.33.5` is the same as at OVH as long as it stays DNS only.
 
 ## What is deployed
 One Worker with static assets (`wrangler.jsonc`): `dist/` is the site, `worker/index.ts` is the redirect Worker. `assets.run_worker_first` is **only** `/`, `/index.php`, `/wp-login.php`, `/xmlrpc.php`, `/wp-admin/*`. **Never** set it to `true` or `/*` (every page view would be billed and could return 429 on the Free plan). `compatibility_date` 2026-12-06 (≥ 2025-04-01, so a navigation request that matches no asset gets the 404 page without invoking the Worker).
