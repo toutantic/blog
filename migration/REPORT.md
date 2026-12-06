@@ -111,3 +111,40 @@ Without wp-cli, `migration/scripts/export-wxr.mjs` builds the WXR from SELECT qu
 | `comments-orphans.json`, `comments-orphans-unmatched.json` | the 634 / 12 comments discussed above |
 | `inventory/permalinks.tsv` | wpId, slug, permalink, dates, categories |
 No SEO plugin and no featured images exist, so there is no SEO metadata to extract.
+
+
+---
+
+# Phase 3: 10-post sample (2026-12-06) — awaiting approval
+
+Pipeline: `migration/scripts/convert.sh` = `autop-wxr.mjs` (wpautop + Flash embeds) → `wordpress-export-to-markdown@3` with images disabled → `build-content.mjs` (front matter, description, Paris dates, media copy). Converter run on all 454 posts: no failure. The sample is in `src/content/blog/` (10 posts, schema validates, `astro build` OK, 14 pages).
+
+## Sample table
+| Post | Embeds / special HTML | Images ok / missing / external | Legacy internal links | Words WP → MD |
+|---|---|---|---|---|
+| `2004-10-08-12-flickr` | – | 0 / 0 / 1 | 0 | 11 → 12 |
+| `2004-10-18-20-revue-de-blog` | –, wiki-syntax links | 0 / 0 / 0 | 0 | 245 → 245 |
+| `2006-03-31-317-drm-merde` | object | 0 / 0 / 0 | 0 | 91 → 91 |
+| `2006-07-05-346-dancing-around-the-world` | iframe, object | 0 / 0 / 0 | 0 | 42 → 42 |
+| `2004-11-20-52-comment-alerter-les-utilisateurs-dinternet-explorer` | pre | 0 / 1 / 0 | 0 | 281 → 281 (code block) |
+| `2005-06-06-169-la-confiance-n-est-plus-la-pourvu-que-ce-ne-soit-pas-pire` | table | 0 / 0 / 0 | 0 | 714 → 714 |
+| `2007-01-10-386-observatoire-presidentiellefr` | script, center | 1 / 0 / 0 | 1 | 39 → 40 |
+| `2009-05-20-le-cahier-des-charges-d-hadopi` | – | 1 / 0 / 0 | 0 | 746 → 743 |
+| `2011-04-09-une-dsi-pour-la-france-pour-quoi-faire` | – | 1 / 0 / 0 | 0 | 512 → 512 |
+| `2005-01-20-93-societe-tu-mauras-pas` | – | 0 / 1 / 0 | 0 | 514 → 514 |
+
+Word counts: `compare-words.mjs` finds **0 of 10 outside ±5%** (the naive counts in the last column are only indicative).
+
+## Problems found and how they are handled
+1. **28 posts have no `<p>`** (raw text): WordPress renders them through `wpautop`, the converter does not. Fixed by porting `wpautop` (applied before conversion).
+2. **Flash `<object>`/`<embed>` were silently dropped by the converter.** Now rewritten before conversion: 9 YouTube → privacy-friendly `youtube-nocookie` iframe, 3 Dailymotion → iframe, **5 cannot be embedded** (vpod.tv, Google Video, Picasa slideshow, TravelPod, CollegeHumor) → replaced by a visible link line "[Contenu Flash externe, plus disponible]". List: `private/export-autop-embeds.tsv`. On the live site the 3 unclosed `<object>` tags are already broken.
+3. **Dotclear wiki syntax in 31 posts** (`*[label|url]`, `[label|url]`): shown as plain text on the live site today, and kept as is. Proposal: convert to normal Markdown links (formatting only, wording unchanged). **Your decision.** List: `private/inventory/wiki-syntax-posts.txt`.
+4. **Legacy internal links** remain (`http://blog.toutantic.net/index.php?2007/01/09/384-…`, `/index.php?post/2008/12/18/…`). They are rewritten in Phase 4 with the slug map.
+5. **Thumbnails**: `foo.TN__.png` and `.name_m.jpg` resolve to the original (`foo.png`, `name.png`); a thumbnail wrapped in a link to the same original becomes a single image.
+6. **Broken images** removed (2 in the sample: `IeAlert.png`, `renaud.jpg`) and listed in `build-content.json`.
+7. **Third-party `<script>` embed** in `2007-01-10-386-observatoire-presidentiellefr` (`observatoire-presidentielle.fr/flash/embed.js`, a Flash widget). It is kept as is now; privacy/security-wise I propose removing it and listing it. **Your decision.**
+8. Descriptions: 9 of 10 generated from the first paragraph (only 32 of 454 posts have an excerpt). Expect about 420 generated descriptions on the full run; I flag them in the final report.
+9. **Dates: please confirm** that stored times are Paris local time (see Phase 0 addendum). Example: post `2007-01-10-386-…` is written `2007-01-10T22:39:42+01:00`; if the real publication time was 21:39 UTC-style, tell me and I will switch to UTC.
+
+## How to look at it
+`astro preview` is running bound to 127.0.0.1:4321 on the server. From your machine: `ssh -L 4321:127.0.0.1:4321 vps704763`, then open http://localhost:4321/. Posts to check: the 10 slugs in the table, e.g. `/2004-10-18-20-revue-de-blog/`, `/2006-03-31-317-drm-merde/`, `/2006-07-05-346-dancing-around-the-world/`, `/2004-11-20-52-comment-alerter-les-utilisateurs-dinternet-explorer/`.
